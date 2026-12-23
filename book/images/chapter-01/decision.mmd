@@ -1,0 +1,15 @@
+flowchart TD
+    A["Read the order snapshot"] --> B{"Order present in the caller's tenant?"}
+    B -->|No| C["C01 or C02 · NOT_FOUND"]
+    B -->|Yes| D{"Current stage?"}
+    D -->|Placed| E["C03 · ALLOW"]
+    D -->|Packing or dispatched| F["C04 or C05 · TOO_LATE"]
+    D -->|Cancelled| G["C06 · ALREADY_CANCELLED"]
+    classDef input fill:#14263D,color:#fff,stroke:#14263D
+    classDef question fill:#EAF1F7,color:#14263D,stroke:#355775
+    classDef stop fill:#FFF0EA,color:#702632,stroke:#A8431E
+    classDef go fill:#E3F4EF,color:#00544F,stroke:#00615B
+    class A input
+    class B,D question
+    class C,F,G stop
+    class E go

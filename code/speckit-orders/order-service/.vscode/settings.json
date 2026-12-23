@@ -1,0 +1,6 @@
+{
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "java.import.maven.enabled": true,
+  "[java]": { "editor.formatOnSave": true, "editor.defaultFormatter": "redhat.java" },
+  "files.exclude": { "**/target": true }
+}

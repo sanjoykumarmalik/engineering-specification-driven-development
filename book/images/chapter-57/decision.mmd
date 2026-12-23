@@ -1,0 +1,11 @@
+flowchart TD
+    A["Feature stories"] --> B["Clarify conflicting outcomes"]
+    B --> C["Plan and constitution check"]
+    C --> D["T001 Freeze fixtures"]
+    D --> E["T002 Display review"]
+    D --> F["T003 Refusal review"]
+    E --> G["T004 Integrated replay"]
+    F --> G
+    G --> H{"All decisions observed?"}
+    H -->|No| B
+    H -->|Yes| I["Desk review"]

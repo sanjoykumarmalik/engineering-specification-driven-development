@@ -1,0 +1,5 @@
+[agent]
+persistent_facts = [
+  "At the North desk, displaying a case never establishes ownership.",
+  "An offer preserves the current owner until the named recipient accepts."
+]

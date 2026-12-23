@@ -1,0 +1,18 @@
+Component checks = 6, failures = 0
+PASS S01
+PASS S02
+PASS S03
+FAIL S04 expected View[open=true, requests=1, status=DELIVERED, arrivals=[Ravi]], saw View[open=true, requests=1, status=DELIVERED, arrivals=[Meera]]
+FAIL S05 expected View[open=true, requests=1, status=DELIVERED, arrivals=[Ravi]], saw View[open=true, requests=1, status=DELIVERED, arrivals=[Meera]]
+PASS S06
+FAIL S07 expected View[open=true, requests=1, status=DELIVERED, arrivals=[Ravi]], saw View[open=true, requests=1, status=DELIVERED, arrivals=[Meera]]
+FAIL S08 expected View[open=true, requests=1, status=REVIEW, arrivals=[]], saw View[open=true, requests=1, status=DELIVERED, arrivals=[Meera]]
+PASS S09
+PASS S10
+PASS S11
+PASS S12
+PASS S13
+FAIL S14 expected View[open=false, requests=1, status=DELIVERED, arrivals=[Ravi]], saw View[open=false, requests=1, status=DELIVERED, arrivals=[Meera]]
+FAIL S15 expected View[open=true, requests=1, status=REVIEW, arrivals=[]], saw View[open=true, requests=1, status=DELIVERED, arrivals=[Meera]]
+PASS S16
+Scenarios = 16, failures = 6

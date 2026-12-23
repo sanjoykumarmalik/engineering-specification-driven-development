@@ -1,0 +1,9 @@
+from	event	to
+OPEN	human	HUMAN
+OPEN	tests	TESTED
+HUMAN	tests	BOTH
+TESTED	human	BOTH
+TESTED	tests	TESTED
+BOTH	revise	STALE
+BOTH	claim	CLAIMED
+CLAIMED	finish	COMPLETE

@@ -1,0 +1,3 @@
+First discrepancy for s0/f0 s1/f1 s2/- s3/- s4/-
+Expected s4:f0,f1, saw s4:f1
+Checks = 32, failures = 26

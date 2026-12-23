@@ -1,0 +1,10 @@
+flowchart TD
+    A["Original 2.3.0 in clean project"] --> B{"Baseline controls pass?"}
+    B -->|No| C["Repair experiment"]
+    B -->|Yes| D["Repeat on 2.4.1"]
+    D --> E["Rebuild 2.3.0 separately"]
+    E --> F{"Original behavior recovered?"}
+    F -->|No| G["Escalate restoration failure"]
+    F -->|Yes| H{"Candidate agrees?"}
+    H -->|No| I["Investigate drift"]
+    H -->|Yes| J["Consider limited rollout"]

@@ -1,0 +1,18 @@
+flowchart TD
+    A["CR-23 · Replace one printer"] --> B["Review the changed meaning of OK"]
+    B --> C["Propose PRN-05 revision 1.1"]
+    C --> D["Run both profile contracts"]
+    D --> E{"Model checks pass?"}
+    E -->|No| B
+    E -->|Yes| F["Assess field evidence for each lane"]
+    F --> G{"Evidence sufficient?"}
+    G -->|No| H["Hold cutover and collect observations"]
+    H --> F
+    G -->|Yes| I["Approve a named scope and monitor"]
+    I --> J["Drain old work and review retirement"]
+    classDef navy fill:#14263D,color:#fff,stroke:#14263D
+    classDef hold fill:#FFF0EA,color:#702632,stroke:#A8431E
+    classDef ok fill:#E3F4EF,color:#00544F,stroke:#00615B
+    class A,C navy
+    class H hold
+    class I,J ok

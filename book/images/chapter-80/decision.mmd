@@ -1,0 +1,9 @@
+flowchart TD
+    sIDEA["IDEA"] -->|specify| sAGREED["AGREED"]
+    sAGREED["AGREED"] -->|extend| sCONFIGURED["CONFIGURED"]
+    sCONFIGURED["CONFIGURED"] -->|verify| sTESTED["TESTED"]
+    sTESTED["TESTED"] -->|stale| sHOLD["HOLD"]
+    sTESTED["TESTED"] -->|approve| sAPPROVED["APPROVED"]
+    sAPPROVED["APPROVED"] -->|launch| sPILOT["PILOT"]
+    sPILOT["PILOT"] -->|leak| sSTOPPED["STOPPED"]
+    sPILOT["PILOT"] -->|accept| sACCEPTED["ACCEPTED"]

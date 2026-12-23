@@ -1,0 +1,9 @@
+PASS C01
+FAIL C02 expected LOST B, saw COVERED
+PASS C03
+PASS C04
+PASS C05
+PASS C06
+PASS C07
+FAIL C08 expected LOST A,B, saw COVERED
+Cases = 8, failures = 2

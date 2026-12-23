@@ -1,0 +1,9 @@
+PASS C01
+PASS C02
+FAIL C03 expected REFRESH desk, saw CURRENT
+FAIL C04 expected REFRESH api,desk, saw REFRESH api
+PASS C05
+FAIL C06 expected REFRESH queue, saw CURRENT
+FAIL C07 expected REFRESH desk, saw CURRENT
+PASS C08
+Cases = 8, failures = 4

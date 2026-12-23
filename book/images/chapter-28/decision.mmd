@@ -1,0 +1,9 @@
+flowchart TD
+    A["Shipped workflow"] --> B["Team rules and skill settings"]
+    B --> C{"Personal overrides present?"}
+    C -->|Yes| D["Apply personal layers"]
+    C -->|No| E["Resolve effective workflow"]
+    D --> E
+    E --> F{"Matches the intended route?"}
+    F -->|No| G["Trace each contributing field"]
+    F -->|Yes| H["Run a bounded trial"]

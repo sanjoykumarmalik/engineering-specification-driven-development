@@ -1,0 +1,23 @@
+PASS R01-cancel
+PASS R02-pack
+FAIL R03-pack-first
+  expected [APPLIED, TOO_LATE] Snapshot[key=Key[tenant=north, id=407], version=8, stage=PACKING, pending=[START_PACKING]]
+  observed [APPLIED, TOO_LATE] Snapshot[key=Key[tenant=north, id=407], version=8, stage=PACKING, pending=[START_PACKING, CONFIRM_CANCELLATION, REQUEST_REFUND]]
+FAIL R04-cancel-first
+  expected [APPLIED, ALREADY_CANCELLED] Snapshot[key=Key[tenant=north, id=407], version=8, stage=CANCELLED, pending=[CONFIRM_CANCELLATION, REQUEST_REFUND]]
+  observed [APPLIED, ALREADY_CANCELLED] Snapshot[key=Key[tenant=north, id=407], version=8, stage=CANCELLED, pending=[CONFIRM_CANCELLATION, REQUEST_REFUND, START_PACKING]]
+FAIL R05-repeat-cancel
+  expected [APPLIED, ALREADY_CANCELLED] Snapshot[key=Key[tenant=north, id=407], version=8, stage=CANCELLED, pending=[CONFIRM_CANCELLATION, REQUEST_REFUND]]
+  observed [APPLIED, ALREADY_CANCELLED] Snapshot[key=Key[tenant=north, id=407], version=8, stage=CANCELLED, pending=[CONFIRM_CANCELLATION, REQUEST_REFUND, CONFIRM_CANCELLATION, REQUEST_REFUND]]
+FAIL R06-repeat-pack
+  expected [APPLIED, TOO_LATE] Snapshot[key=Key[tenant=north, id=407], version=8, stage=PACKING, pending=[START_PACKING]]
+  observed [APPLIED, TOO_LATE] Snapshot[key=Key[tenant=north, id=407], version=8, stage=PACKING, pending=[START_PACKING, START_PACKING]]
+FAIL R07-old-version
+  expected [STALE] Snapshot[key=Key[tenant=north, id=407], version=7, stage=PLACED, pending=[]]
+  observed [STALE] Snapshot[key=Key[tenant=north, id=407], version=7, stage=PLACED, pending=[CONFIRM_CANCELLATION, REQUEST_REFUND]]
+PASS R08-other-tenant
+PASS R09-other-order
+FAIL R10-two-tasks
+  expected [APPLIED, ALREADY_CANCELLED] Snapshot[key=Key[tenant=north, id=407], version=8, stage=CANCELLED, pending=[CONFIRM_CANCELLATION, REQUEST_REFUND]]
+  observed [APPLIED, ALREADY_CANCELLED] Snapshot[key=Key[tenant=north, id=407], version=8, stage=CANCELLED, pending=[CONFIRM_CANCELLATION, REQUEST_REFUND, START_PACKING]]
+Checks = 10, failures = 6

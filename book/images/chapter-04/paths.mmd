@@ -1,0 +1,17 @@
+flowchart TD
+    Q["Queued · B"] -->|Claim| C["Claimed · B"]
+    C -->|Timeout| U["Uncertain · B"]
+    C -->|Confirmed| P["Printed · B"]
+    U -->|Confirmed| P
+    P -->|Release| R["Released · B"]
+    C -->|Edit| H["Held · B remains current"]
+    U -->|Edit| H
+    P -->|Edit| H
+    H -->|Retire B with evidence| N["Queued · C"]
+    Q -->|Edit| N
+    classDef base fill:#14263D,color:#fff,stroke:#14263D
+    classDef risk fill:#fff0ea,color:#702632,stroke:#A8431E
+    classDef goal fill:#E3F4EF,color:#00544F,stroke:#00615B
+    class Q,C,P base
+    class U,H risk
+    class R,N goal

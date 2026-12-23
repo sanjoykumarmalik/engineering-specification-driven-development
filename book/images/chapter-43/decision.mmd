@@ -1,0 +1,10 @@
+flowchart TD
+    A["Collect two candidate sources"] --> B["Assemble independent checks"]
+    B --> C["Identify source and policy files"]
+    C --> D["Run timer, ledger and pilot"]
+    D --> E{"Inputs stable?"}
+    E -->|No| F["Discard the mixed observation"]
+    E -->|Yes| G["Write a new evidence report"]
+    G --> H{"Current, complete and passing?"}
+    H -->|No| I["Investigate or rerun"]
+    H -->|Yes| J["Present for product review"]

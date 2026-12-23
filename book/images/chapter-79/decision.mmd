@@ -1,0 +1,9 @@
+flowchart TD
+    sSTART["START"] -->|interview| sNEED["NEED"]
+    sNEED["NEED"] -->|baseline| sMEASURED["MEASURED"]
+    sMEASURED["MEASURED"] -->|trial| sRUNNING["RUNNING"]
+    sRUNNING["RUNNING"] -->|harm| sSTOPPED["STOPPED"]
+    sRUNNING["RUNNING"] -->|assess| sREVIEW["REVIEW"]
+    sREVIEW["REVIEW"] -->|burden| sREVISE["REVISE"]
+    sREVIEW["REVIEW"] -->|benefit| sEXPAND["EXPAND"]
+    sEXPAND["EXPAND"] -->|support| sOWNED["OWNED"]

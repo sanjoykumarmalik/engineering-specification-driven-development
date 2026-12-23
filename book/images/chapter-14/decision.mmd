@@ -1,0 +1,7 @@
+flowchart TD
+    A["Save durable intent"] --> B["Attempt using stable job key"]
+    B --> C["Receiver records effect and key"]
+    C --> D{"Acknowledgement available?"}
+    D -->|Yes| E["Record completion"]
+    D -->|No| F["Recover the pending intention"]
+    F --> B

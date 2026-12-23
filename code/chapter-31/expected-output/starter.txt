@@ -1,0 +1,9 @@
+PASS C01
+PASS C02
+FAIL C03 expected MISSING owner, saw READY
+PASS C04
+PASS C05
+FAIL C06 expected MISSING owner, saw READY
+FAIL C07 expected MISSING edge,gap,owner, saw MISSING edge,gap
+PASS C08
+Cases = 8, failures = 3

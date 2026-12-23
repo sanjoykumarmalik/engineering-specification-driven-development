@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant W as Print worker
+    participant P as Printer
+    participant G as Label gate
+    participant D as Dispatch
+    W->>G: Claim revision 8
+    G-->>W: Accepted
+    W->>P: Print label B
+    Note over P: Paper leaves printer
+    P--xW: Reply lost
+    W->>G: Report timeout
+    Note over G: UNCERTAIN
+    G->>G: Receive correction to C
+    Note over G: HELD for review
+    P-->>G: Delayed print evidence for 8
+    G-->>P: No state change
+    D->>G: Release revision 8
+    G-->>D: Rejected

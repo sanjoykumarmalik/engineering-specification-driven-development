@@ -1,0 +1,3 @@
+First discrepancy for A/1/x/- B/1/x/-
+Expected COLLISION x, saw OK
+Checks = 60, failures = 20

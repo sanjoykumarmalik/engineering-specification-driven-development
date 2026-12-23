@@ -1,0 +1,3 @@
+[workflow]
+route = "oneshot"
+persistent_facts = ["Explain the losing command first."]

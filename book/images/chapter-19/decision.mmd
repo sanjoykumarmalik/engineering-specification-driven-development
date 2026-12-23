@@ -1,0 +1,7 @@
+flowchart TD
+    A["Review skill proposes a task"] --> B["Host evaluates tool event"]
+    B --> C{"Local edit permitted?"}
+    C -->|No| D["Explain the blocked edit"]
+    C -->|Yes| E["Proceed under host permissions"]
+    A --> F["Separate MCP operation"]
+    F --> G["Service checks identity and resource"]

@@ -1,0 +1,14 @@
+flowchart TD
+    A["First request pending"] --> B{"Which event commits first?"}
+    B -->|Closure| C["SUPPRESSED · Keep the record"]
+    B -->|Send attempt| D{"Matching shifts at attempt time?"}
+    D -->|One| E["DELIVERED · One arrival"]
+    D -->|None or multiple| F["REVIEW · No arrival"]
+    E --> G["Preserve delivery history"]
+    F --> H["Keep the case for review"]
+    classDef navy fill:#14263D,color:#fff,stroke:#14263D
+    classDef hold fill:#FFF0EA,color:#702632,stroke:#A8431E
+    classDef ok fill:#E3F4EF,color:#00544F,stroke:#00615B
+    class A navy
+    class F,H hold
+    class E,G ok

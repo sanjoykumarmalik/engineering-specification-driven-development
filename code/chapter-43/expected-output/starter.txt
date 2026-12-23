@@ -1,0 +1,9 @@
+PASS C01
+FAIL C02 expected MISSING pilot, saw REVIEW
+PASS C03
+PASS C04
+PASS C05
+PASS C06
+FAIL C07 expected REVIEW, saw INVESTIGATE pilot
+PASS C08
+Cases = 8, failures = 2

@@ -1,0 +1,13 @@
+flowchart TD
+    A{"Where was the decision lost?"}
+    A -->|Authoring| B{"Same question every time?"}
+    B -->|Yes| C["Template or interview"]
+    B -->|No| D["Scoped project rule"]
+    A -->|Sequencing| E["Workflow prerequisite"]
+    A -->|Interpretation| F["Independent checker"]
+    A -->|External effect| G["Service authorization"]
+    C --> H["Generate a new artifact"]
+    D --> H
+    E --> I["Withhold a prerequisite"]
+    F --> J["Reverse a witness"]
+    G --> K["Try an unapproved target"]

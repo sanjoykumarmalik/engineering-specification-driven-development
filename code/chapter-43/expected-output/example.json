@@ -1,0 +1,26 @@
+{
+  "candidate": "FE9F6697607F42D764A1F7FD39FD5051CF91AA68868F8DFA7C6EC50BB74E994A",
+  "policy": "FE7F4D971585117E8F46B8C1EAF2E98F6647A393112B22F1EEA94AC384479888",
+  "java": "openjdk 21.0.13.1 2026-11-17",
+  "powershell": "7.4.19",
+  "observations": [
+    {
+      "suite": "timer",
+      "passed": true,
+      "exitCode": 0,
+      "output": "PASS C01\nPASS C02\nPASS C03\nPASS C04\nPASS C05\nPASS C06\nPASS C07\nPASS C08\nCases = 8, failures = 0"
+    },
+    {
+      "suite": "ledger",
+      "passed": true,
+      "exitCode": 0,
+      "output": "PASS C01\nPASS C02\nPASS C03\nPASS C04\nPASS C05\nPASS C06\nPASS C07\nPASS C08\nCases = 8, failures = 0\n[WAIT, SHOW-M, SEEN, CLOSED, SHOW-M, CLOSED, SHOW-A]"
+    },
+    {
+      "suite": "pilot",
+      "passed": true,
+      "exitCode": 0,
+      "output": "[WAIT, SHOW-M, SEEN, CLOSED, SHOW-M, CLOSED, SHOW-A]"
+    }
+  ]
+}

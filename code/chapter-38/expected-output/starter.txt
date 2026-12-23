@@ -1,0 +1,9 @@
+PASS C01
+PASS C02
+FAIL C03 expected NEW,NEW count=2, saw NEW,SEEN count=1
+PASS C04
+PASS C05
+FAIL C06 expected NEW,NEW,SEEN count=2, saw NEW,SEEN,SEEN count=1
+PASS C07
+FAIL C08 expected NEW,NEW count=2, saw NEW,SEEN count=1
+Cases = 8, failures = 3

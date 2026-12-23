@@ -1,0 +1,9 @@
+flowchart TD
+    A["Approved task inventory"] --> C["Join on task ID"]
+    B["Recorded observations"] --> C
+    C --> D{"Done with a passing result?"}
+    D -->|No| E["Keep task open"]
+    D -->|Yes| F{"Same candidate?"}
+    F -->|No| G["Replay current revision"]
+    G --> B
+    F -->|Yes| H["Offer for review"]

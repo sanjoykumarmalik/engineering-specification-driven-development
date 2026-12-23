@@ -1,0 +1,14 @@
+flowchart TD
+    A["Lock next SKU in sorted order"] --> B{"Exists and active?"}
+    B -->|No| C["422 with SKU"]
+    B -->|Yes| D{"Suspended at evaluation?"}
+    D -->|Yes| E["409 with suspension code"]
+    D -->|No| F{"Enough available?"}
+    F -->|No| G["409 for shortage"]
+    F -->|Yes| H["Decrement in transaction"]
+    H --> I{"More lines?"}
+    I -->|Yes| A
+    I -->|No| J["Write order and outbox"]
+    C --> K["Roll back entire attempt"]
+    E --> K
+    G --> K

@@ -1,0 +1,3 @@
+First discrepancy for on/skip/normal/ready
+Expected SKIP, saw REFINE
+Checks = 36, failures = 3

@@ -1,0 +1,8 @@
+flowchart TD
+    A{"Reference passes?"}
+    A -->|No| B["Investigate environment"]
+    A -->|Yes| C{"Starter stock assertion fails?"}
+    C -->|No| D["Check project and test discovery"]
+    C -->|Yes| E{"Architecture check passes?"}
+    E -->|No| F["Isolate structural change"]
+    E -->|Yes| G["Record baseline and install BMAD"]

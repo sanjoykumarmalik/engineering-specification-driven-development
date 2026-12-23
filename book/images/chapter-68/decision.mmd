@@ -1,0 +1,9 @@
+flowchart TD
+    sIDEA["IDEA"] -->|baseline| sSPECIFIED["SPECIFIED"]
+    sSPECIFIED["SPECIFIED"] -->|implement| sSOURCED["SOURCED"]
+    sSOURCED["SOURCED"] -->|package| sBUILT["BUILT"]
+    sBUILT["BUILT"] -->|mismatch| sUNBOUND["UNBOUND"]
+    sBUILT["BUILT"] -->|attest| sVERIFIED["VERIFIED"]
+    sVERIFIED["VERIFIED"] -->|rebuild| sUNBOUND["UNBOUND"]
+    sVERIFIED["VERIFIED"] -->|promote| sDEPLOYED["DEPLOYED"]
+    sDEPLOYED["DEPLOYED"] -->|observe| sCONFIRMED["CONFIRMED"]

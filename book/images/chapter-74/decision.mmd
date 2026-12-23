@@ -1,0 +1,9 @@
+flowchart TD
+    sRAW["RAW"] -->|decode| sPARSED["PARSED"]
+    sPARSED["PARSED"] -->|invalid| sREFUSED["REFUSED"]
+    sPARSED["PARSED"] -->|validate| sVALIDATED["VALIDATED"]
+    sVALIDATED["VALIDATED"] -->|unsupported| sREFUSED["REFUSED"]
+    sVALIDATED["VALIDATED"] -->|resolve| sBOUND["BOUND"]
+    sBOUND["BOUND"] -->|deny| sBLOCKED["BLOCKED"]
+    sBOUND["BOUND"] -->|allow| sELIGIBLE["ELIGIBLE"]
+    sELIGIBLE["ELIGIBLE"] -->|record| sRECORDED["RECORDED"]

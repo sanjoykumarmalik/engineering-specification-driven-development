@@ -1,0 +1,11 @@
+--- a/src/main/java/com/example/orderflow/application/OrderService.java
++++ b/src/main/java/com/example/orderflow/application/OrderService.java
+@@ -27,7 +27,7 @@
+             String sku = line.sku();
+             Stock item = stock.lockBySku(sku).filter(Stock::active)
+                     .orElseThrow(() -> new Refusal(UNKNOWN, sku));
+-            item.reserve(line.quantity()); // Deliberate defect: ignores a refused reservation.
++            if (!item.reserve(line.quantity())) throw new Refusal(SHORTAGE, sku);
+         }
+         OrderView order = new OrderView(UUID.randomUUID(), "PENDING_PAYMENT");
+         orders.append(owner, order, lines);

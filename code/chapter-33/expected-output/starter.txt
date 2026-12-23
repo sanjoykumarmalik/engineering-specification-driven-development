@@ -1,0 +1,9 @@
+PASS C01
+PASS C02
+FAIL C03 expected BLOCK b, saw REVIEW c
+PASS C04
+FAIL C05 expected BLOCK a,b, saw REVIEW c,d,e
+PASS C06
+PASS C07
+PASS C08
+Cases = 8, failures = 2

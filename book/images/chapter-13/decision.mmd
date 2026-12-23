@@ -1,0 +1,8 @@
+flowchart TD
+    A["Candidate revision"] --> B["Run independent checks"]
+    B --> C{"Passed on this revision?"}
+    C -->|No| D["Invalidate readiness"]
+    C -->|Yes| E["Review the same candidate"]
+    E --> F{"Still current at release?"}
+    F -->|No| D
+    F -->|Yes| G["Eligible for release decision"]

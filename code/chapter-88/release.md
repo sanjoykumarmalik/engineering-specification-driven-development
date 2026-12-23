@@ -1,0 +1,1 @@
+A successful due scan returns two units and records one cancellation. An aborted release leaves all modeled fields unchanged. A second successful scan after cancellation leaves availability at five and cancellation count at one.

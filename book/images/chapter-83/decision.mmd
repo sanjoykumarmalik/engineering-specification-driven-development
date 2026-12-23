@@ -1,0 +1,12 @@
+flowchart TD
+    A["Begin order transaction"] --> B["Lock next SKU"]
+    B --> C{"Active and sufficient?"}
+    C -->|No| D["Raise refusal"]
+    C -->|Yes| E{"More lines?"}
+    E -->|Yes| B
+    E -->|No| F["Write order, lines and event"]
+    F -->|Failure| G["Roll back"]
+    D --> G
+    F -->|Success| H["Commit"]
+    G --> I["Handle exception outside transaction"]
+    H --> J["Return order identity"]

@@ -1,0 +1,6 @@
+flowchart TD
+    A["Authorized, current sources"] --> B["Select governing rule"]
+    B --> C["Add distinguishing example and code"]
+    C --> D{"All essential material fits?"}
+    D -->|No| E["Reduce scope or obtain missing evidence"]
+    D -->|Yes| F["Add selected diagnostics"]

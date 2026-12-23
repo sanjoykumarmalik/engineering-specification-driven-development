@@ -1,0 +1,12 @@
+flowchart TD
+    A["Read effective workflow"] --> B{"Review selection"}
+    B -->|Quick| C["Quick set only"]
+    B -->|Thorough| D{"Stock lens present?"}
+    B -->|Other| E["Resolve routing or stop"]
+    D -->|No| F["Inspect merge and IDs"]
+    D -->|Yes| G{"Current step rendered?"}
+    G -->|No| H["Check snapshot and version"]
+    G -->|Yes| I["Rehearse with known defect"]
+    I --> J{"Witness reproducible?"}
+    J -->|No| K["Refine or remove lens"]
+    J -->|Yes| L["Verify application independently"]

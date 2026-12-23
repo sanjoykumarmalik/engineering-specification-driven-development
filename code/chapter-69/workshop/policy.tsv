@@ -1,0 +1,9 @@
+from	event	to
+IDLE	discover	FOUND
+FOUND	incompatible	HELD
+FOUND	negotiate	READY
+READY	start	RUNNING
+RUNNING	timeout	HELD
+RUNNING	malformed	HELD
+RUNNING	finding	BLOCKED
+RUNNING	clean	REVIEW

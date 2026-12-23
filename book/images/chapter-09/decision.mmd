@@ -1,0 +1,8 @@
+flowchart TD
+    A["Incoming event"] --> B{"Previously applied ID?"}
+    B -->|Yes| C["Compare original content"]
+    B -->|No| D{"Next sequence?"}
+    D -->|No| E["Report old or missing history"]
+    D -->|Yes| F{"Understood state?"}
+    F -->|No| G["Stop progress and investigate"]
+    F -->|Yes| H["Apply and remember together"]

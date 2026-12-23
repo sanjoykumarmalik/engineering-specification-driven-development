@@ -1,0 +1,9 @@
+from	event	to
+NEW	persist	SAVED
+SAVED	claim	OWNED
+OWNED	dispatch	INFLIGHT
+INFLIGHT	ack	DONE
+INFLIGHT	lost	UNCERTAIN
+UNCERTAIN	present	DONE
+UNCERTAIN	unavailable	HELD
+UNCERTAIN	retry	SAVED

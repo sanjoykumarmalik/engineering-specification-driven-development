@@ -1,0 +1,25 @@
+PASS A01
+PASS A02
+PASS A03
+PASS A04
+FAIL A05
+  expected Outcome[replies=[APPLIED, ALREADY_CANCELLED], state=State[stage=CANCELLED, address=A, version=8, pending=[RECEIPT, CONFIRM, REFUND]]]
+  observed Outcome[replies=[APPLIED, ALREADY_CANCELLED], state=State[stage=CANCELLED, address=A, version=8, pending=[CONFIRM, REFUND]]]
+PASS A06
+FAIL A07
+  expected Outcome[replies=[APPLIED, APPLIED], state=State[stage=CANCELLED, address=B, version=9, pending=[RECEIPT, CONFIRM, REFUND]]]
+  observed Outcome[replies=[APPLIED, APPLIED], state=State[stage=CANCELLED, address=B, version=9, pending=[CONFIRM, REFUND]]]
+PASS A08
+PASS A09
+PASS A10
+PASS A11
+FAIL A12
+  expected Outcome[replies=[APPLIED, APPLIED, APPLIED], state=State[stage=CANCELLED, address=C, version=10, pending=[RECEIPT, CONFIRM, REFUND]]]
+  observed Outcome[replies=[APPLIED, APPLIED, APPLIED], state=State[stage=CANCELLED, address=C, version=10, pending=[CONFIRM, REFUND]]]
+PASS A13
+FAIL A14
+  expected Outcome[replies=[APPLIED, ALREADY_CANCELLED], state=State[stage=CANCELLED, address=A, version=8, pending=[RECEIPT, CONFIRM, REFUND]]]
+  observed Outcome[replies=[APPLIED, ALREADY_CANCELLED], state=State[stage=CANCELLED, address=A, version=8, pending=[CONFIRM, REFUND]]]
+PASS A15
+PASS A16
+Examples = 16, failures = 4

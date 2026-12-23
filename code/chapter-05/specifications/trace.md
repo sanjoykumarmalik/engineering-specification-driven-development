@@ -1,0 +1,12 @@
+| Rule | Device | Component | Check | Owner |
+| :--- | :--- | :--- | :--- | :--- |
+| P1 | LEGACY | PrinterAdapter | T01 | Integration |
+| P2 | REPLACEMENT | PrinterAdapter | T02 | Integration |
+| P3 | REPLACEMENT | PrinterAdapter | T03 | Integration |
+| P4 | REPLACEMENT | PrinterAdapter | T04 | Integration |
+| P4 | REPLACEMENT | PrinterAdapter | T05 | Integration |
+| P5 | REPLACEMENT | LabelGate | T06 | Warehouse |
+| P6 | REPLACEMENT | LabelGate | T07 | Warehouse |
+| P7 | REPLACEMENT | PrinterAdapter | T08 | Integration |
+| P3 | REPLACEMENT | PrinterAdapter | T09 | Integration |
+| P1 | LEGACY | PrinterAdapter | T10 | Integration |

@@ -1,0 +1,3 @@
+First discrepancy for read propose changed
+Expected CANCELLED, saw PREPARED
+Checks = 72, failures = 3

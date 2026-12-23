@@ -1,0 +1,9 @@
+PASS C01
+FAIL C02 expected EMPTY, saw E99
+PASS C03
+PASS C04
+FAIL C05 expected E41,E52, saw E40,E41,E52
+FAIL C06 expected EMPTY, saw E41
+PASS C07
+PASS C08
+Cases = 8, failures = 3

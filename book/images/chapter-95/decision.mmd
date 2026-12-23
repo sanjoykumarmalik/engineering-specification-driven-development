@@ -1,0 +1,10 @@
+flowchart TD
+    A["Render planner contributions"] --> B{"Expected version once?"}
+    B -->|No| C["Check installation and scope"]
+    B -->|Yes| D["Review selected repair plan"]
+    D --> E{"Owners and file match?"}
+    E -->|No| F["Resolve scope difference"]
+    E -->|Yes| G{"Build and observations intact?"}
+    G -->|No| H["Revise plan"]
+    H --> D
+    G -->|Yes| I["Inspect assertions and run tests"]

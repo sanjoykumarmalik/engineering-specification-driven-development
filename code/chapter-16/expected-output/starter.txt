@@ -1,0 +1,9 @@
+PASS C01
+PASS C02
+FAIL C03 expected REVIEW tests/Route.java, saw IN_SCOPE
+PASS C04
+FAIL C05 expected REVIEW src/Helper.java, saw IN_SCOPE
+FAIL C06 expected REVIEW tests/A.java, saw IN_SCOPE
+FAIL C07 expected REVIEW src/route.java, saw IN_SCOPE
+PASS C08
+Cases = 8, failures = 4

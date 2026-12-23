@@ -1,0 +1,8 @@
+schema: spec-driven
+context: |
+  NORTH_SCOPE Use synthetic offers from one authorized desk only.
+rules:
+  specs:
+    - NORTH_PRESERVE Carry forward every retained scenario in a modified block.
+  tasks:
+    - NORTH_REPLAY Include a command and its expected refusal.

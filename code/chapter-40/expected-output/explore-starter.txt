@@ -1,0 +1,3 @@
+First discrepancy for task1 REM-01 NORTH
+Expected task1 REM-01 NORTH, saw task1 REM-01 NORTH NORTH
+Checks = 50, failures = 25

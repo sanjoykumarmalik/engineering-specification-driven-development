@@ -1,0 +1,11 @@
+flowchart TD
+    A["Candidate and acceptance record"] --> B{"Expected cases present?"}
+    B -->|No| C["Recover missing observations"]
+    B -->|Yes| D{"Any blockers or issues?"}
+    D -->|Yes| E["Assign owner and retest"]
+    C --> F["Repeat review"]
+    E --> F
+    D -->|No| G{"Evidence matches intended use?"}
+    G -->|No| H["Narrow the audience or hold"]
+    G -->|Yes| I["Record scoped decision"]
+    H --> F

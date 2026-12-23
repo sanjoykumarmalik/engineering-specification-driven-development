@@ -1,0 +1,9 @@
+from	event	to
+DEV	package	SEALED
+SEALED	verify	TESTED
+TESTED	unsafe	HOLD
+TESTED	pilot	CANARY
+CANARY	regression	ROLLBACK
+ROLLBACK	restore	RESTORED
+CANARY	accept	RELEASED
+RELEASED	retire	RETIRED

@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant M as Maya
+    participant S as OrderFlow
+    participant D as PostgreSQL
+    participant R as Ravi
+    M->>S: Request last unit
+    S->>D: T1 locks A
+    D-->>S: One available
+    R->>S: Request same unit
+    S->>D: T2 requests A and waits
+    S->>D: T1 commits order and balance zero
+    D-->>S: T2 obtains A with zero
+    S-->>M: Created
+    S->>D: Roll back T2
+    S-->>R: Stock conflict

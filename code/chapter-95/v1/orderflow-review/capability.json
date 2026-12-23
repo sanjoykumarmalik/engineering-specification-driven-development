@@ -1,0 +1,25 @@
+{
+  "id": "orderflow-review",
+  "version": "1.0.0",
+  "engines": { "gsd": "1.25.0" },
+  "role": "feature",
+  "title": "OrderFlow reservation review",
+  "description": "Require concrete rollback and contention examples in a Spring Boot reservation repair plan.",
+  "tier": "standard",
+  "runtimeCompat": { "supported": ["claude"], "unsupported": [] },
+  "requires": [],
+  "skills": [],
+  "agents": [],
+  "config": {},
+  "steps": [],
+  "gates": [],
+  "contributions": [{
+    "point": "plan:pre",
+    "into": "planner",
+    "consumes": [],
+    "produces": [],
+    "fragment": {
+      "inline": "Only for the OrderFlow repair plan owning ORDER-03 and EVENT-01 with OrderService.java as its sole modified file, include these exact standalone lines once each inside the verification section. Keep mvn clean verify on its own line in that section. Preserve all existing checks.\nOF-AC2 | ac2RollsBack | HTTP 409 | A 5 to 5 | orders 0\nOF-AC3 | ac3LastUnit | 20 requests | created 1 | conflicts 19\nDescribe the database evidence the reviewer should inspect. Never report execution from a planned example."
+    }
+  }]
+}

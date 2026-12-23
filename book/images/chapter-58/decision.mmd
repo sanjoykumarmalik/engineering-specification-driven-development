@@ -1,0 +1,10 @@
+flowchart TD
+    A["Resolve baseline template"] --> B["Add project override"]
+    B --> C{"Resolver includes section?"}
+    C -->|No| D["Inspect root and template name"]
+    C -->|Yes| E["Generate a new feature"]
+    E --> F{"Section reached feature?"}
+    F -->|No| G["Inspect consumer"]
+    F -->|Yes| H["Complete feature and save digest"]
+    H --> I["Park override"]
+    I --> J["Check baseline and saved feature"]

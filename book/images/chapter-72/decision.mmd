@@ -1,0 +1,9 @@
+flowchart TD
+    sNEW["NEW"] -->|persist| sSAVED["SAVED"]
+    sSAVED["SAVED"] -->|claim| sOWNED["OWNED"]
+    sOWNED["OWNED"] -->|dispatch| sINFLIGHT["INFLIGHT"]
+    sINFLIGHT["INFLIGHT"] -->|ack| sDONE["DONE"]
+    sINFLIGHT["INFLIGHT"] -->|lost| sUNCERTAIN["UNCERTAIN"]
+    sUNCERTAIN["UNCERTAIN"] -->|present| sDONE["DONE"]
+    sUNCERTAIN["UNCERTAIN"] -->|unavailable| sHELD["HELD"]
+    sUNCERTAIN["UNCERTAIN"] -->|retry| sSAVED["SAVED"]

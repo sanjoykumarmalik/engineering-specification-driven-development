@@ -1,0 +1,9 @@
+PASS C01
+FAIL C02 expected REFRESH, saw SHOW N/E41@4
+PASS C03
+PASS C04
+PASS C05
+PASS C06
+PASS C07
+FAIL C08 expected REFRESH, saw SHOW N/E41@10
+Cases = 8, failures = 2

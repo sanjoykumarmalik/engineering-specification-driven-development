@@ -1,0 +1,9 @@
+flowchart TD
+    A["List committed stories"] --> B["Join results by story and revision"]
+    B --> C{"Evidence complete?"}
+    C -->|No| D["Reopen missing or failed work"]
+    D --> B
+    C -->|Yes| E{"Product decision recorded?"}
+    E -->|No| F["Request an accountable decision"]
+    E -->|Yes| G["Record scope and residual work"]
+    F --> E

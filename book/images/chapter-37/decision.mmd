@@ -1,0 +1,10 @@
+flowchart TD
+    A["Derive observable result"] --> B["List reads, writes and verification"]
+    B --> C{"Shared write or required result?"}
+    C -->|Yes| D["Order the plans or split integration"]
+    C -->|No| E["Consider a shared wave"]
+    D --> F["Check the plan index"]
+    E --> F
+    F --> G{"Plan and examples agree?"}
+    G -->|No| B
+    G -->|Yes| H["Authorize bounded execution"]

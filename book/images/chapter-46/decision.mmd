@@ -1,0 +1,9 @@
+flowchart TD
+    A["Site draft"] --> C["Index by capability and requirement"]
+    B["Revision draft"] --> C
+    C --> D{"Common destination?"}
+    D -->|Yes| E["Resolve against one baseline"]
+    D -->|No| F{"Shared behavior?"}
+    F -->|Yes| G["Run a joint example"]
+    F -->|No| H["Review independently"]
+    E --> G

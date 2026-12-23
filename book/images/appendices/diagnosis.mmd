@@ -1,0 +1,12 @@
+flowchart TD
+    A{"Reference lab runs?"}
+    A -->|No| B["Check shell and compiler"]
+    A -->|Yes| C{"Expected input resolved?"}
+    C -->|No| D["Inspect root and overrides"]
+    C -->|Yes| E{"Consumer used it?"}
+    E -->|No| F["Check generation and saved files"]
+    E -->|Yes| G{"Negative control rejected?"}
+    G -->|No| H["Inspect oracle and runner"]
+    G -->|Yes| I{"Same candidate observed?"}
+    I -->|No| J["Recover matching evidence"]
+    I -->|Yes| K["Inspect actual behavior"]

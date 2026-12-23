@@ -1,0 +1,3 @@
+First discrepancy for allow,deny allow,new1 -
+Expected LOST deny, saw COVERED
+Checks = 48, failures = 24

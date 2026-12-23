@@ -1,0 +1,3 @@
+First discrepancy for A A/2/fail A/1/pass
+Expected OPEN A, saw REVIEW
+Checks = 46, failures = 23

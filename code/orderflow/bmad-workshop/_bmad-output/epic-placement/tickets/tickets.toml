@@ -1,0 +1,25 @@
+[[entry]]
+id = 2
+type = "story"
+title = "Reserve every line atomically"
+description = "Refuse a partial basket and protect the last unit under contention."
+verify = "Run the four reservation cases and inspect committed state."
+covers = ["REQ-01", "REQ-02", "REQ-03"]
+context = ["_bmad-output/planning-artifacts/architecture.md", "_bmad-output/implementation-artifacts/2-2-atomic-stock-reservation.md"]
+after = []
+hitl = false
+risk = "high"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "List the buyer's orders"
+description = "Extend the existing owner lookup to a stable history."
+verify = "Compare two customers across adjacent pages with tied times."
+covers = ["REQ-04"]
+after = [2]
+hitl = false
+risk = "medium"
+refine = true
+unknown = "Which time, tie breaker and cursor semantics define the next page?"

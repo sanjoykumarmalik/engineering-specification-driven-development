@@ -1,0 +1,3 @@
+First discrepancy for old v1 v1 absent
+Expected CHECK_HISTORY, saw RECORDED
+Checks = 50, failures = 25

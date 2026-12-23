@@ -1,0 +1,9 @@
+PASS C01
+PASS C02
+FAIL C03 expected SETUP, saw REPAIR
+PASS C04
+PASS C05
+PASS C06
+PASS C07
+FAIL C08 expected SETUP, saw PROBE
+Cases = 8, failures = 2

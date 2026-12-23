@@ -1,0 +1,11 @@
+PASS R01-cancel
+PASS R02-pack
+PASS R03-pack-first
+PASS R04-cancel-first
+PASS R05-repeat-cancel
+PASS R06-repeat-pack
+PASS R07-old-version
+PASS R08-other-tenant
+PASS R09-other-order
+PASS R10-two-tasks
+Checks = 10, failures = 0

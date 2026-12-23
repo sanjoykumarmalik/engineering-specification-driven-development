@@ -1,0 +1,16 @@
+flowchart TD
+    A["One hold snapshot"] --> B{"Times coherent?"}
+    B -->|No| X["INVALID"]
+    B -->|Yes| C{"Resolved?"}
+    C -->|Yes| Y["CLOSED"]
+    C -->|No| D{"First request recorded?"}
+    D -->|Yes| Z["RECORDED"]
+    D -->|No| E{"Before deadline?"}
+    E -->|Yes| W["WAIT"]
+    E -->|No| R["REQUEST"]
+    classDef navy fill:#14263D,color:#fff,stroke:#14263D
+    classDef error fill:#FFF0EA,color:#702632,stroke:#A8431E
+    classDef go fill:#E3F4EF,color:#00544F,stroke:#00615B
+    class A navy
+    class X error
+    class R go

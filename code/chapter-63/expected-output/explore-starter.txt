@@ -1,0 +1,3 @@
+First discrepancy for inventory synthesize inspect append
+Expected DIRTY, saw CLEARED
+Checks = 72, failures = 4

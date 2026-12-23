@@ -1,0 +1,9 @@
+  - id: reservation-checks
+    generates: reservation-checks.tsv
+    description: Map three reservation risks to approved scenarios and test methods
+    template: reservation-checks.md
+    instruction: |
+      Use literal tab characters. Include the three rows from the approved
+      checkout policy. Each scenario must appear in the proposed delta.
+      Name the intended observation. Do not claim a test has run.
+    requires: [specs, design]

@@ -1,0 +1,3 @@
+First discrepancy for extra1/scope,preserve
+Expected SPEC_RULE, saw OK
+Checks = 40, failures = 20

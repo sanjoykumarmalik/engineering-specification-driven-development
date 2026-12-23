@@ -1,0 +1,3 @@
+First discrepancy for A/B/A
+Expected EXPOSURE, saw MISSING
+Checks = 18, failures = 12

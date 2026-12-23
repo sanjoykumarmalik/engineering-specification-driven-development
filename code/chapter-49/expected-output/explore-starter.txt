@@ -1,0 +1,3 @@
+First discrepancy for b T1/done/a/pass T2/done/b/pass T3/done/b/pass T4/done/b/pass T5/done/b/pass T6/done/b/pass T7/done/b/pass T8/done/b/pass T9/done/b/pass T10/done/b/pass T11/done/b/pass T12/done/b/pass T13/done/b/pass T14/done/b/pass T15/done/b/pass T16/done/b/pass T17/done/b/pass T18/done/b/pass T19/done/b/pass T20/done/b/pass T21/done/b/pass T22/done/b/pass T23/done/b/pass T24/done/b/pass T25/done/b/pass T26/done/b/pass T27/done/b/pass T28/done/b/pass T29/done/b/pass T30/done/b/pass T31/done/b/pass T32/done/b/pass
+Expected OPEN T1, saw REVIEW
+Checks = 32, failures = 32

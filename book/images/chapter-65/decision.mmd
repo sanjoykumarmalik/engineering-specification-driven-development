@@ -1,0 +1,9 @@
+flowchart TD
+    sUNBOUND["UNBOUND"] -->|reserve| sRESERVED["RESERVED"]
+    sRESERVED["RESERVED"] -->|create| sLINKED["LINKED"]
+    sRESERVED["RESERVED"] -->|uncertain| sLOOKUP["LOOKUP"]
+    sLOOKUP["LOOKUP"] -->|found| sLINKED["LINKED"]
+    sLINKED["LINKED"] -->|assign| sLINKED["LINKED"]
+    sLINKED["LINKED"] -->|concurrent| sCONFLICT["CONFLICT"]
+    sCONFLICT["CONFLICT"] -->|resolve| sLINKED["LINKED"]
+    sLINKED["LINKED"] -->|duplicate| sDETACHED["DETACHED"]

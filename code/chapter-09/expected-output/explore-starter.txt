@@ -1,0 +1,3 @@
+First discrepancy for e2/2/CLOSE e1/1/OPEN e2/2/CLOSE e2/2/CLOSE
+Expected GAP,APPLY,APPLY,DUP CLOSE@2, saw APPLY,OLD,DUP,DUP CLOSE@2
+Checks = 31, failures = 31

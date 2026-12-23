@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant C as Cancellation service
+    participant O as Order store
+    participant W as Warehouse
+    C->>O: Read order 407 for North
+    O-->>C: PLACED, version 7
+    C->>C: Policy returns ALLOW
+    W->>O: Start packing if PLACED at version 7
+    O-->>W: PACKING, version 8
+    C->>O: Cancel if PLACED at version 7
+    O-->>C: No matching row
+    C->>O: Read order 407 for North again
+    O-->>C: PACKING, version 8
+    C->>C: Policy returns TOO_LATE

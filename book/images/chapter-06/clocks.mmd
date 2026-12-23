@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant H as Hold store
+    participant W as Monitor
+    participant Q as Request log
+    participant L as Duty lead
+    Note over H,W: 17:50:00 · Hold commits
+    Note over H,W: 18:00:00 · First escalation due
+    W->>H: 18:00:12 · Read open episode
+    H-->>W: No prior request
+    W->>Q: Recheck and record atomically with store
+    Note over H,Q: 18:00:13 · Request committed
+    Q->>L: 18:00:21 · Delivered
+    L-->>Q: 18:02:00 · Acknowledged

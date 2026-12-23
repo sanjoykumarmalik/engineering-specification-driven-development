@@ -1,0 +1,10 @@
+flowchart TD
+    A["Observe current document"] --> B{"Matches intended result?"}
+    B -->|Yes| C{"Matching archive record?"}
+    C -->|Yes| D["Check final specifications"]
+    C -->|No| E["Investigate history"]
+    B -->|No| F{"Any archive evidence?"}
+    F -->|Yes| E
+    F -->|No| G{"Still at reviewed base?"}
+    G -->|No| H["Rebase and review"]
+    G -->|Yes| I["Eligible for guarded archive"]

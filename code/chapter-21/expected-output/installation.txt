@@ -1,0 +1,12 @@
+PRESENT bmad
+PRESENT bmod-core-tools
+PRESENT bmod-method
+PRESENT bmad-project-context
+PRESENT bmad-agent-pm
+PRESENT bmad-agent-architect
+PRESENT bmad-agent-po
+PRESENT bmad-build
+PRESENT bmad-code-review
+PRESENT _bmad/config.toml
+PRESENT _bmad/scripts/render_skill.py
+PRESENT _bmad/scripts/resolve_customization.py

@@ -1,0 +1,15 @@
+[workflow]
+route = "full"
+review = "thorough"
+persistent_facts = ["North keeps approved cases separate from working code."]
+
+[[workflow.thorough_lenses]]
+id = "north-ownership"
+name = "North ownership reviewer"
+instruction = """
+Inspect the unified diff at {diff_file} against the intent below.
+{verbatim_intent}
+Check withdrawal by the owner and acceptance by the target in both orders.
+Report the earliest divergent state, a witness and any untested assumption.
+Read only. Do not execute commands, change files or approve deployment.
+"""

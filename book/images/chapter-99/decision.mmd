@@ -1,0 +1,11 @@
+flowchart TD
+    A["Review first task"] --> B{"Three expected failures?"}
+    B -->|No| C["Investigate the fixture"]
+    B -->|Yes| D["Record red evidence"]
+    D --> E["Repair the service"]
+    E --> F{"Nine tests and six controls?"}
+    F -->|No| G["Keep remaining tasks open"]
+    F -->|Yes| H["Review the candidate"]
+    H --> I{"Archive approved?"}
+    I -->|Yes| J["Check history and current rules"]
+    I -->|No| G

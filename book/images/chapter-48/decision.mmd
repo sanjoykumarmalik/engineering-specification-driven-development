@@ -1,0 +1,8 @@
+flowchart TD
+    A["Authorized correlated offer and label"] --> B{"Same site?"}
+    B -->|No| C["Reject pair"]
+    B -->|Yes| D{"Still pending?"}
+    D -->|No| E["Hide reminder"]
+    D -->|Yes| F{"Equal revision?"}
+    F -->|No| G["Withhold and refresh"]
+    F -->|Yes| H["Format qualified reference"]

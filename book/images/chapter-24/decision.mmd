@@ -1,0 +1,12 @@
+flowchart TD
+    A["Resolve authorized case"] --> B{"Open?"}
+    B -->|No| C["Closed"]
+    B -->|Yes| D{"Expected revision?"}
+    D -->|No| E["Stale view"]
+    D -->|Yes| F{"Unassigned?"}
+    F -->|No| G["Already taken"]
+    F -->|Yes| H["Conditionally save assignment"]
+    H --> I{"Committed?"}
+    I -->|Yes| J["Report acceptance"]
+    I -->|Lost race| K["Read current state again"]
+    K --> B

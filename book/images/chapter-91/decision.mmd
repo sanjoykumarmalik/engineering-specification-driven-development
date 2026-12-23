@@ -1,0 +1,11 @@
+flowchart TD
+    A["Choose a disposable root"] --> B{"Existing Git worktree?"}
+    B -->|Yes| C["Choose a location outside it"]
+    C --> A
+    B -->|No| D["Initialize Git and install GSD"]
+    D --> E{"Planning or application detected?"}
+    E -->|Yes| F["Review existing material"]
+    F -->|Intended service| G["Use existing project workflow"]
+    F -->|Wrong folder| A
+    E -->|No| H["Inspect local commands and settings"]
+    H --> I["Begin discovery"]

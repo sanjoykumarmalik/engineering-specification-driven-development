@@ -1,0 +1,4 @@
+Detected freeze recipient - S04,S05,S07,S08,S14,S15
+Detected pick first - S09
+Detected repeat delivery - S07,S12,S16
+Detected skip suppression - S10,S13

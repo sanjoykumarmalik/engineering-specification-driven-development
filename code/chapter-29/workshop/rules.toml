@@ -1,0 +1,6 @@
+[[rules]]
+id = "north-ownership"
+match = ["bmad-agent-pm", "bmad-agent-architect"]
+
+[rules.agent]
+persistent_facts = ["A rejected transfer leaves the owner and pending recipient unchanged."]

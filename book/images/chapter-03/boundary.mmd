@@ -1,0 +1,15 @@
+flowchart TD
+    S["North 407 · Placed at version 7<br/>Address A · Receipt pending"]
+    S -->|"Move to B using version 7"| M["Placed at version 8<br/>Receipt and label B pending"]
+    M -->|"Cancel using version 7"| R["A06 · Stale request<br/>Order stays placed at version 8"]
+    M -->|"Cancel using version 8"| C["A07 · Cancellation accepted<br/>Order cancelled at version 9"]
+    R --> K["Keep receipt and label B"]
+    C --> W["Keep receipt and drop label B<br/>Add confirmation and refund request"]
+    classDef initial fill:#14263D,color:#fff,stroke:#14263D
+    classDef pending fill:#EAF1F7,color:#14263D,stroke:#355775
+    classDef rejected fill:#FFF0EA,color:#702632,stroke:#A8431E
+    classDef accepted fill:#E3F4EF,color:#00544F,stroke:#00615B
+    class S initial
+    class M pending
+    class R,K rejected
+    class C,W accepted

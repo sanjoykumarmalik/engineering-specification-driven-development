@@ -1,0 +1,103 @@
+openapi: 3.1.0
+info:
+  title: Order Service · Feature 001
+  version: 1.0.0
+servers:
+  - url: http://127.0.0.1:8080
+paths:
+  /orders:
+    post:
+      operationId: placeOrder
+      summary: Create a distinct order for every accepted submission
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Slip'
+            example:
+              customerId: C1
+              lines:
+                - {sku: PEN, quantity: 2}
+                - {sku: PAD, quantity: 1}
+                - {sku: PEN, quantity: 3}
+      responses:
+        '201':
+          description: Recorded with the submitted line order and multiplicity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Receipt'
+        '400':
+          $ref: '#/components/responses/Invalid'
+    get:
+      operationId: listOrders
+      summary: List exact matches in ascending canonical UUID text order
+      parameters:
+        - in: query
+          name: customerId
+          required: true
+          schema:
+            $ref: '#/components/schemas/Code'
+      responses:
+        '200':
+          description: All matching receipts once each, empty array if none
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Receipt'
+        '400':
+          $ref: '#/components/responses/Invalid'
+components:
+  responses:
+    Invalid:
+      description: Invalid input. No order created.
+      content:
+        application/problem+json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: integer
+                const: 400
+  schemas:
+    Code:
+      type: string
+      pattern: '^[A-Z0-9]{1,32}$'
+    Line:
+      type: object
+      required: [sku, quantity]
+      properties:
+        sku:
+          $ref: '#/components/schemas/Code'
+        quantity:
+          type: integer
+          minimum: 1
+          maximum: 999
+          description: Send an integer token without decimal point or exponent.
+    Slip:
+      type: object
+      required: [customerId, lines]
+      properties:
+        customerId:
+          $ref: '#/components/schemas/Code'
+        lines:
+          type: array
+          minItems: 1
+          maxItems: 50
+          items:
+            $ref: '#/components/schemas/Line'
+    Receipt:
+      allOf:
+        - $ref: '#/components/schemas/Slip'
+        - type: object
+          required: [id, status]
+          properties:
+            id:
+              type: string
+              format: uuid
+            status:
+              type: string
+              const: PLACED

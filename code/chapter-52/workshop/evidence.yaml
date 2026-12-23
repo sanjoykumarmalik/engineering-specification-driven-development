@@ -1,0 +1,6 @@
+  - id: evidence
+    generates: evidence.txt
+    description: Bind each decision to a positive and a counterexample.
+    template: evidence.md
+    instruction: Write a single line of requirement/positive/negative tokens.
+    requires: [specs, design]

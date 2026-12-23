@@ -1,0 +1,10 @@
+flowchart TD
+    A["Freeze eligible cases"] --> B{"Unexpected display?"}
+    B -->|Yes| C["Investigate exposure"]
+    B -->|No| D{"Any missing case?"}
+    D -->|Yes| E["Investigate omission"]
+    D -->|No| F{"Eligible set empty?"}
+    F -->|Yes| G["Report no work"]
+    F -->|No| H{"Every case assigned?"}
+    H -->|No| I["Find unassigned cases"]
+    H -->|Yes| J["Report coverage"]

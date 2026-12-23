@@ -1,0 +1,11 @@
+{
+  "mode": "interactive",
+  "workflow": {
+    "plan_check": true,
+    "verifier": true,
+    "auto_advance": false,
+    "plan_bounce": true,
+    "plan_bounce_script": "./north-review.sh",
+    "plan_bounce_passes": 2
+  }
+}

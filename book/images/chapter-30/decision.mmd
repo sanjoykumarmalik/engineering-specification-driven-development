@@ -1,0 +1,10 @@
+flowchart TD
+    A["Inspect base interview order"] --> B["Add ownership section"]
+    B --> C["Resolve the initiative PRD"]
+    C --> D{"Immediately after invariants?"}
+    D -->|No| E["Specify the complete intended order"]
+    E --> C
+    D -->|Yes| F{"Every original section retained?"}
+    F -->|No| G["Reconcile upstream changes"]
+    G --> B
+    F -->|Yes| H["Run a sample interview"]

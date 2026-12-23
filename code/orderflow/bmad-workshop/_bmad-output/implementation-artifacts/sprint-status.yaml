@@ -1,0 +1,21 @@
+# Human-maintained opening snapshot. BMAD 7.2.1 reads the local ticket tree independently.
+project: orderflow
+snapshot: before-repair
+development_status:
+  epic-1: in-progress
+  1-1-project-structure: done
+  1-2-flyway-baseline: done
+  1-3-jwt-resource-server: review
+  1-4-business-failures: review
+  epic-2: in-progress
+  2-1-validate-placement: done
+  2-2-atomic-stock-reservation: ready-for-dev
+  2-3-read-and-list: backlog
+  epic-3: backlog
+  3-1-state-transitions: backlog
+  3-2-payment-notification: backlog
+  3-3-expiry: backlog
+  epic-4: in-progress
+  4-1-local-event: review
+  4-2-relay: backlog
+  4-3-event-contracts: backlog

@@ -1,0 +1,3 @@
+[workflow]
+route = "full"
+persistent_facts = ["North keeps approved cases separate from working code."]

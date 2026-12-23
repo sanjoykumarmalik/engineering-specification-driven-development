@@ -1,0 +1,8 @@
+flowchart TD
+    A["Expected checks"] --> C["Reconcile by check name"]
+    B["Run reports"] --> C
+    C --> D{"Complete and unambiguous?"}
+    D -->|No| E["Error and investigate runner"]
+    D -->|Yes| F{"Any failed check?"}
+    F -->|Yes| G["Block and repair candidate"]
+    F -->|No| H["Ready for human review"]

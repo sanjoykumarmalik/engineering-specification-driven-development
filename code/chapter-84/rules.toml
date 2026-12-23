@@ -1,0 +1,6 @@
+[[rules]]
+id = "orderflow-stock-question"
+match = ["bmad-agent-pm", "bmad-agent-architect"]
+
+[rules.agent]
+persistent_facts = ["FR-3 asks what remains after a later line fails. NFR-2 asks who can claim the last unit. Record the observable answers and their preconditions."]

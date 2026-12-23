@@ -1,0 +1,11 @@
+flowchart TD
+    A["Read submitted rows"] --> B{"Valid unique records?"}
+    B -->|No| C["INVALID"]
+    B -->|Yes| D{"Any explicit failure?"}
+    D -->|Yes| E["STOP"]
+    D -->|No| F{"Any missing or open item?"}
+    F -->|Yes| G["HOLD"]
+    F -->|No| H["REVIEW"]
+    H --> I{"Independent evidence accepted?"}
+    I -->|No| J["Request correction"]
+    I -->|Yes| K["Owner decides pilot scope"]

@@ -1,0 +1,10 @@
+flowchart TD
+    A["Read register"] --> B{"Known three-field records?"}
+    B -->|No| C["Invalid input"]
+    B -->|Yes| D{"Unique requirement IDs?"}
+    D -->|No| E["Duplicate binding"]
+    D -->|Yes| F{"Approved ordered pairs?"}
+    F -->|No| G["Identify wrong requirement"]
+    F -->|Yes| H{"Both decisions covered?"}
+    H -->|No| I["Incomplete register"]
+    H -->|Yes| J["Proceed to execution"]

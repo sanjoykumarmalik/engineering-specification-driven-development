@@ -1,0 +1,9 @@
+flowchart TD
+    sIDLE["IDLE"] -->|discover| sFOUND["FOUND"]
+    sFOUND["FOUND"] -->|incompatible| sHELD["HELD"]
+    sFOUND["FOUND"] -->|negotiate| sREADY["READY"]
+    sREADY["READY"] -->|start| sRUNNING["RUNNING"]
+    sRUNNING["RUNNING"] -->|timeout| sHELD["HELD"]
+    sRUNNING["RUNNING"] -->|malformed| sHELD["HELD"]
+    sRUNNING["RUNNING"] -->|finding| sBLOCKED["BLOCKED"]
+    sRUNNING["RUNNING"] -->|clean| sREVIEW["REVIEW"]

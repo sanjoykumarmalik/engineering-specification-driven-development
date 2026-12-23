@@ -1,0 +1,9 @@
+from	event	to
+IDEA	baseline	SPECIFIED
+SPECIFIED	implement	SOURCED
+SOURCED	package	BUILT
+BUILT	mismatch	UNBOUND
+BUILT	attest	VERIFIED
+VERIFIED	rebuild	UNBOUND
+VERIFIED	promote	DEPLOYED
+DEPLOYED	observe	CONFIRMED

@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant W as Warehouse
+    participant S as Order store
+    participant C as Customer service
+    Note over W,C: Both have seen North 407 at version 7
+    W->>S: PACK at version 7
+    rect rgb(224, 244, 238)
+        Note over S: Validate snapshot
+        Note over S: Save PACKING at 8 with START_PACKING
+    end
+    S-->>W: APPLIED
+    C->>S: CANCEL at version 7
+    rect rgb(255, 240, 234)
+        Note over S: Stage is PACKING
+        Note over S: Keep prior state and intents
+    end
+    S-->>C: TOO_LATE
+    Note over W,C: Pending work still contains only START_PACKING

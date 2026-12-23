@@ -1,0 +1,3 @@
+First discrepancy for a/a/pass/b/pass
+Expected REPLAY, saw REVIEW
+Checks = 64, failures = 12

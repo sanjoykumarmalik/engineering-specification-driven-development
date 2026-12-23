@@ -1,0 +1,9 @@
+flowchart TD
+    sSTART["START"] -->|invalid| sREFUSED["REFUSED"]
+    sSTART["START"] -->|read| sOBSERVED["OBSERVED"]
+    sOBSERVED["OBSERVED"] -->|propose| sPREPARED["PREPARED"]
+    sPREPARED["PREPARED"] -->|changed| sCANCELLED["CANCELLED"]
+    sPREPARED["PREPARED"] -->|approve| sGRANTED["GRANTED"]
+    sGRANTED["GRANTED"] -->|expired| sCANCELLED["CANCELLED"]
+    sGRANTED["GRANTED"] -->|execute| sSENT["SENT"]
+    sSENT["SENT"] -->|receipt| sCONFIRMED["CONFIRMED"]

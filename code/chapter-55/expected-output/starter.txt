@@ -1,0 +1,9 @@
+PASS C01
+PASS C02
+FAIL C03 expected RESTORE, saw REVIEW
+PASS C04
+PASS C05
+FAIL C06 expected RESTORE, saw DRIFT
+PASS C07
+PASS C08
+Cases = 8, failures = 2

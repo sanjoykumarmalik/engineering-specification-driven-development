@@ -1,0 +1,9 @@
+from	event	to
+PLAN	baseline	GREEN
+GREEN	alter	MUTATED
+MUTATED	invalid	EXCLUDED
+MUTATED	detected	KILLED
+MUTATED	undetected	SURVIVED
+SURVIVED	equivalent	EXCLUDED
+SURVIVED	distinct	GAP
+GAP	retest	KILLED

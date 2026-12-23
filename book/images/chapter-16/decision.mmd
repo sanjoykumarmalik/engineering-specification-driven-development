@@ -1,0 +1,7 @@
+flowchart TD
+    A["Approved change request"] --> B["Read repository instructions"]
+    B --> C["Plan against held examples"]
+    C --> D["Edit a disposable copy"]
+    D --> E{"Diff within approved scope?"}
+    E -->|No| F["Investigate changed paths"]
+    E -->|Yes| G["Run independent checks"]

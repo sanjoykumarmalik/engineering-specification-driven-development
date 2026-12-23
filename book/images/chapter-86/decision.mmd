@@ -1,0 +1,10 @@
+flowchart TD
+    A["Authorized valid basket"] --> B{"Key supplied?"}
+    B -->|No| C["Ordinary purchase"]
+    B -->|Yes| D{"Accepted result in scope?"}
+    D -->|Yes| E{"Same basket?"}
+    E -->|Yes| F["Return earlier identity"]
+    E -->|No| G["Reject key reuse"]
+    D -->|No| H{"Can reserve?"}
+    H -->|Yes| I["Commit purchase and key"]
+    H -->|No| J["Decline without binding"]

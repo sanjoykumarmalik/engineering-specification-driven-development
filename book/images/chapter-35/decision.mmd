@@ -1,0 +1,9 @@
+flowchart TD
+    A["Ask who must notice"] --> B["Define the visible outcome"]
+    B --> C["Assign stable requirement IDs"]
+    C --> D{"One accountable phase each?"}
+    D -->|Missing| E["Restore scope or record deferral"]
+    D -->|Competing owners| F["Choose primary responsibility"]
+    E --> C
+    F --> C
+    D -->|Yes| G["Test the phase success criteria"]

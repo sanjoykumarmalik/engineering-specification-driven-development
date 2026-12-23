@@ -1,0 +1,9 @@
+flowchart TD
+    sRAW["RAW"] -->|inventory| sLISTED["LISTED"]
+    sLISTED["LISTED"] -->|restricted| sLOCAL["LOCAL"]
+    sLISTED["LISTED"] -->|synthesize| sDRAFT["DRAFT"]
+    sDRAFT["DRAFT"] -->|inspect| sCLEARED["CLEARED"]
+    sCLEARED["CLEARED"] -->|append| sDIRTY["DIRTY"]
+    sDIRTY["DIRTY"] -->|rebuild| sDRAFT["DRAFT"]
+    sCLEARED["CLEARED"] -->|release| sSENT["SENT"]
+    sSENT["SENT"] -->|review| sFINISHED["FINISHED"]

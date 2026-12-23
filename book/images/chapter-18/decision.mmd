@@ -1,0 +1,9 @@
+flowchart TD
+    A["Planner reads approved examples"] --> B["Builder prepares candidate"]
+    B --> C["Independent verification"]
+    B --> D["Review the same candidate"]
+    C --> E["Compare subjects and evidence"]
+    D --> E
+    E --> F{"Current and independently accepted?"}
+    F -->|No| G["Return to the missing decision"]
+    F -->|Yes| H["Ready for the next gate"]

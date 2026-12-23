@@ -1,0 +1,10 @@
+flowchart TD
+    A["Identify the planning operation"] --> B{"Gap planning?"}
+    B -->|Yes| C["Keep the gap workflow"]
+    B -->|No| D{"Explicit skip?"}
+    D -->|Yes| E["Skip for this run"]
+    D -->|No| F{"Requested or enabled?"}
+    F -->|No| G["Leave the plan alone"]
+    F -->|Yes| H{"Script ready?"}
+    H -->|No| I["Investigate configuration"]
+    H -->|Yes| J["Attempt refinement"]

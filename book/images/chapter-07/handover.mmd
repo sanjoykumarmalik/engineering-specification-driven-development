@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant M as Monitor
+    participant Q as Request log
+    participant R as Roster
+    participant I as Test inbox
+    M->>Q: 17:59:58 · Record first request
+    Note over Q,R: 18:00:00 · Ravi takes over
+    alt Starter uses recording time
+        Q->>R: Who covered 17:59:58?
+        R-->>Q: Meera
+        Q->>I: 18:00:03 · Deliver to Meera
+    else Agreed rule uses attempt time
+        Q->>R: Who covers 18:00:03?
+        R-->>Q: Ravi
+        Q->>I: 18:00:03 · Deliver to Ravi
+    end

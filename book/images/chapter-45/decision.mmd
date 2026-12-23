@@ -1,0 +1,11 @@
+flowchart TD
+    A["Current owner-reminder specification"] --> B["Propose clarify-owner"]
+    B --> C["Write a requirement delta"]
+    B --> D["Explain the design"]
+    C --> E["Plan implementation tasks"]
+    D --> E
+    E --> F{"Examples and review agree?"}
+    F -->|No| G["Correct the disputed artifact"]
+    G --> E
+    F -->|Yes| H["Archive in the trial project"]
+    H --> I["Compare the resulting specification"]

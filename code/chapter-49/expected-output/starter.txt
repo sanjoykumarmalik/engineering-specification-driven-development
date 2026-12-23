@@ -1,0 +1,9 @@
+PASS C01
+FAIL C02 expected OPEN T1, saw REVIEW
+PASS C03
+PASS C04
+PASS C05
+FAIL C06 expected OPEN T1,T2, saw OPEN T1
+PASS C07
+FAIL C08 expected OPEN T2, saw REVIEW
+Cases = 8, failures = 3

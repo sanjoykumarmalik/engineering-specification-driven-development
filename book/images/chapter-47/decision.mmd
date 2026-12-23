@@ -1,0 +1,9 @@
+flowchart TD
+    A["Baseline scenarios"] --> B{"Decision still needed?"}
+    B -->|Yes| C["Carry decision into full block"]
+    B -->|No| D["Record retirement and owner"]
+    C --> E{"Can the old defect pass?"}
+    E -->|Yes| F["Strengthen distinguishing example"]
+    F --> C
+    E -->|No| G["Review complete replacement"]
+    D --> G

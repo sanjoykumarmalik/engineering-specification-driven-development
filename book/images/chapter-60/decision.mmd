@@ -1,0 +1,11 @@
+flowchart TD
+    A["Trusted session and scoped lookup"] --> B{"Tenant, site and permission valid?"}
+    B -->|No| C["Deny without a reference"]
+    B -->|Yes| D{"Label belongs to same episode?"}
+    D -->|No| C
+    D -->|Yes| E{"Offer state?"}
+    E -->|Unknown| C
+    E -->|Closed| F["Clear reminder"]
+    E -->|Pending| G{"Same revision?"}
+    G -->|No| H["Withhold and refresh"]
+    G -->|Yes| I["Render authorized reference"]

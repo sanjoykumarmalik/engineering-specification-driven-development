@@ -1,0 +1,9 @@
+PASS C01
+PASS C02
+FAIL C03 expected FAIL 0/1 cents=NA, saw NO_DATA 0/0 cents=NA
+PASS C04
+FAIL C05 expected FAIL 2/3 cents=4.50, saw PASS 2/2 cents=4.50
+PASS C06
+FAIL C07 expected PASS 19/20 cents=1.05, saw PASS 19/19 cents=1.05
+FAIL C08 expected FAIL 18/19 cents=1.06, saw PASS 18/18 cents=1.06
+Cases = 8, failures = 4

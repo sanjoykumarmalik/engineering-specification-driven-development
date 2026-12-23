@@ -1,0 +1,9 @@
+PASS C01
+FAIL C02 expected full:base,team, saw full:team
+PASS C03
+FAIL C04 expected default:a,a, saw default:a
+FAIL C05 expected auto:a,b,c, saw auto:c
+PASS C06
+PASS C07
+FAIL C08 expected oneshot:a,b,c, saw oneshot:c
+Cases = 8, failures = 4

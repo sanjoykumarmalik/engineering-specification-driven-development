@@ -1,0 +1,7 @@
+flowchart TD
+    A["Receive first-delivery instruction"] --> B{"Existing tenant and episode?"}
+    B -->|No| C["Create one job and return 201"]
+    B -->|Yes| D{"Same recipient?"}
+    D -->|Yes| E["Return original receipt with 200"]
+    D -->|No| F["Preserve first job and return 409"]
+    C --> G["Reply may be lost after commit"]

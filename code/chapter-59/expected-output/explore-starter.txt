@@ -1,0 +1,3 @@
+First discrepancy for A/show,B/hide,C/show,D/show A/show,B/hide,C/show,D/show
+Expected LEFT WRONG D, saw PARITY
+Checks = 4, failures = 3

@@ -1,0 +1,9 @@
+flowchart TD
+    sOPEN["OPEN"] -->|human| sHUMAN["HUMAN"]
+    sOPEN["OPEN"] -->|tests| sTESTED["TESTED"]
+    sHUMAN["HUMAN"] -->|tests| sBOTH["BOTH"]
+    sTESTED["TESTED"] -->|human| sBOTH["BOTH"]
+    sTESTED["TESTED"] -->|tests| sTESTED["TESTED"]
+    sBOTH["BOTH"] -->|revise| sSTALE["STALE"]
+    sBOTH["BOTH"] -->|claim| sCLAIMED["CLAIMED"]
+    sCLAIMED["CLAIMED"] -->|finish| sCOMPLETE["COMPLETE"]

@@ -1,0 +1,43 @@
+name: OrderFlow review
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  service:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Record tools and check the service
+        shell: pwsh
+        run: |
+          git rev-parse HEAD
+          if ($LASTEXITCODE) { throw 'Missing revision' }
+          mvn -v
+          if ($LASTEXITCODE) { throw 'Missing Maven' }
+          $PSVersionTable.PSVersion
+          ./code/chapter-89/verify.ps1
+  design:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Exercise isolated proposals
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -File ./code/chapter-87/compare.ps1
+          if ($LASTEXITCODE) { throw 'Stock decision failed' }
+          java ./code/chapter-88/Expiry.java
+          if ($LASTEXITCODE) { throw 'Expiry decision failed' }

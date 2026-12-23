@@ -1,0 +1,8 @@
+schema: spec-driven
+skillsScope: project
+context: |
+  ORDERFLOW_LAB uses Java 21, Spring Boot and a PostgreSQL transaction.
+  Keep the reviewer in control of the acceptance decision.
+rules:
+  reservation-checks:
+    - "CONTROLLED_ROWS: preserve AC2, AC3 and AC4 and report missing evidence."

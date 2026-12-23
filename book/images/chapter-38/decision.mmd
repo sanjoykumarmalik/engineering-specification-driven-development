@@ -1,0 +1,11 @@
+flowchart TD
+    A["Open current checkout"] --> B{"Timer checks pass?"}
+    B -->|No| C["Repair time boundary"]
+    C --> B
+    B -->|Yes| D{"Ledger checks pass?"}
+    D -->|No| E["Restore generation identity"]
+    E --> D
+    D -->|Yes| F["Run the combined observer"]
+    F --> G{"Expected owner sequence?"}
+    G -->|No| H["Trace first wrong observation"]
+    G -->|Yes| I["Record candidate and evidence"]

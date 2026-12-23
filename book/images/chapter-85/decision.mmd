@@ -1,0 +1,14 @@
+flowchart TD
+    A["Prepare committed fixture"] --> B["Submit valid basket"]
+    B --> C{"Failure point"}
+    C -->|None| D["Commit order and stock"]
+    C -->|Second line| E["Reject shortage"]
+    C -->|Outbox insert| F["Surface storage failure"]
+    D --> G["Read order, lines and event"]
+    E --> H["Check earlier stock unchanged"]
+    F --> H
+    H --> I["Check zero residual writes"]
+    I --> J{"Response and state agree?"}
+    G --> J
+    J -->|Yes| K["Accept this observation"]
+    J -->|No| L["Locate divergent boundary"]

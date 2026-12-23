@@ -1,0 +1,3 @@
+First discrepancy for human tests revise
+Expected STALE, saw BOTH
+Checks = 42, failures = 3

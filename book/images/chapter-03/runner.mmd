@@ -1,0 +1,23 @@
+flowchart TD
+    A["Read all rows from examples.md"] --> B{"Is the table well formed?"}
+    B -->|No| X["Exit 2 · Invalid input"]
+    B -->|Yes| P["Table accepted"]
+    P --> C["Select the next example"]
+    C --> D["Requests applied to a fresh order"]
+    C --> E["Expected replies and final snapshot"]
+    D --> F["Actual replies and final snapshot"]
+    F --> G["Compare and record the result"]
+    E --> G
+    G --> H{"Any rows left?"}
+    H -->|Yes| C
+    H -->|No| I{"Any mismatches?"}
+    I -->|Yes| Y["Exit 1 · Review failed examples"]
+    I -->|No| Z["Exit 0 · All examples match"]
+    classDef initial fill:#14263D,color:#fff,stroke:#14263D
+    classDef guard fill:#EAF1F7,color:#14263D,stroke:#355775
+    classDef failure fill:#FFF0EA,color:#702632,stroke:#A8431E
+    classDef success fill:#E3F4EF,color:#00544F,stroke:#00615B
+    class A,C initial
+    class B,H,I guard
+    class X,Y failure
+    class Z success

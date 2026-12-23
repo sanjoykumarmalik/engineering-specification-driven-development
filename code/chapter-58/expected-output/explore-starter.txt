@@ -1,0 +1,3 @@
+First discrepancy for bad kit standard
+Expected REPAIR PROJECT, saw PRESET kit
+Checks = 18, failures = 9

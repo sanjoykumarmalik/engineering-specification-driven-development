@@ -1,0 +1,13 @@
+flowchart TD
+    A["Review a sample slip"] --> B{"Can two readers predict the same result?"}
+    B -->|No| C["Clarify the requirement"]
+    C --> A
+    B -->|Yes| D["Compare model and contract"]
+    D --> E{"Can storage represent every accepted slip?"}
+    E -->|No| F["Revise the design"]
+    F --> D
+    E -->|Yes| G["Trace tasks to observations"]
+    G --> H{"Would a wrong solution fail?"}
+    H -->|No| I["Strengthen the example or test"]
+    I --> G
+    H -->|Yes| J["Begin the first test"]

@@ -1,0 +1,4 @@
+Detected strictly after - H03,H12
+Detected rounded deadline - H11,H12
+Detected forgotten request - H07
+Detected record before close - H10

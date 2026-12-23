@@ -1,0 +1,18 @@
+flowchart TD
+    A["CR-17 · A refund for an order still in packing"] --> B["Reproduce the disputed outcome"]
+    B --> C{"Does an agreed rule cover it?"}
+    C -->|Yes| D["Keep the rule and add a regression case"]
+    C -->|No| E["Ask the owner to choose between outcomes"]
+    E --> F["Record the new rule and examples"]
+    D --> G["Run examples against the old code"]
+    F --> G
+    G --> H{"Do the examples expose the defect?"}
+    H -->|No| B
+    H -->|Yes| I["Correct the code and rerun all checks"]
+    I --> J["Review the evidence and update the baseline"]
+    classDef edgeNode fill:#14263D,color:#fff,stroke:#14263D
+    classDef question fill:#EAF1F7,color:#14263D,stroke:#355775
+    classDef action fill:#E3F4EF,color:#00544F,stroke:#00615B
+    class A,J edgeNode
+    class C,H question
+    class D,F,I action

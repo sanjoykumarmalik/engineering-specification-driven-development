@@ -1,0 +1,9 @@
+PASS C01
+FAIL C02 expected WRONG R1, saw MATCH
+PASS C03
+PASS C04
+PASS C05
+FAIL C06 expected WRONG R1, saw MATCH
+FAIL C07 expected WRONG R2, saw MATCH
+PASS C08
+Cases = 8, failures = 3

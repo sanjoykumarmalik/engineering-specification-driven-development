@@ -1,0 +1,19 @@
+flowchart TD
+    G["G5 · Release needs current confirmation"] --> P1["P1 · Legacy OK means complete"]
+    G --> P2["P2 · New OK means queued"]
+    G --> P3["P3 · New COMPLETE means finished"]
+    P1 --> A["PrinterAdapter · Legacy mapping"]
+    P2 --> B["PrinterAdapter · Replacement mapping"]
+    P3 --> B
+    A --> T["T01 and T10"]
+    B --> U["T02, T03 and T09"]
+    T --> M["Model evidence"]
+    U --> M
+    G --> F["E3 · Actual equipment and exits"]
+    F --> X["Field evidence pending"]
+    classDef navy fill:#14263D,color:#fff,stroke:#14263D
+    classDef hold fill:#FFF0EA,color:#702632,stroke:#A8431E
+    classDef ok fill:#E3F4EF,color:#00544F,stroke:#00615B
+    class G navy
+    class X hold
+    class M ok

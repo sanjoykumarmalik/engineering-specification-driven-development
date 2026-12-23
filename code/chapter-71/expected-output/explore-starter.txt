@@ -1,0 +1,3 @@
+First discrepancy for pass fail finish
+Expected SOMETIMES, saw MIXED
+Checks = 28, failures = 4

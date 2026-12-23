@@ -1,0 +1,7 @@
+flowchart TD
+    A["Source documents and decisions"] --> B["Parse with source locations"]
+    B --> C{"Valid identities and values?"}
+    C -->|No| D["Report source conflict"]
+    C -->|Yes| E["Publish normalized snapshot"]
+    E --> F["Plan and execute against snapshot"]
+    F --> G["Collect independent evidence"]

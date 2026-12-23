@@ -1,0 +1,3 @@
+First discrepancy for MISS/0 30/0 30/0 30/0 30/0 30/0 30/0 30/0 30/0 30/0 30/0 30/0 30/0 30/0 30/0 30/0 30/0 30/0 30/0
+Expected FAIL 18/19 cents=0.00, saw PASS 18/18 cents=0.00
+Checks = 39, failures = 39

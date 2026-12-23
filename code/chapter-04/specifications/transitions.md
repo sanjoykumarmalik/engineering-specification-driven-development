@@ -1,0 +1,13 @@
+| Revision | Phase | CLAIM | TIMEOUT | PRINT_OK | CORRECT | RETIRE | RELEASE |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 8 | QUEUED | CLAIMED | - | - | 9/QUEUED | - | - |
+| 8 | CLAIMED | - | UNCERTAIN | PRINTED | HELD | - | - |
+| 8 | UNCERTAIN | - | - | PRINTED | HELD | - | - |
+| 8 | PRINTED | - | - | - | HELD | - | RELEASED |
+| 8 | HELD | - | - | - | - | 9/QUEUED | - |
+| 8 | RELEASED | - | - | - | - | - | - |
+| 9 | QUEUED | CLAIMED | - | - | - | - | - |
+| 9 | CLAIMED | - | UNCERTAIN | PRINTED | - | - | - |
+| 9 | UNCERTAIN | - | - | PRINTED | - | - | - |
+| 9 | PRINTED | - | - | - | - | - | RELEASED |
+| 9 | RELEASED | - | - | - | - | - | - |

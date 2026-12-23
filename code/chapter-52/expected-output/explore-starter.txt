@@ -1,0 +1,3 @@
+First discrepancy for proposal specs design
+Expected evidence, saw tasks
+Checks = 12, failures = 6

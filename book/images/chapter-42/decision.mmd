@@ -1,0 +1,10 @@
+flowchart TD
+    A["Receive the review prompt"] --> B{"Recognized timer change?"}
+    B -->|No| C["Report unavailable coverage"]
+    B -->|Yes| D{"Expected comparison?"}
+    D -->|No| E["Return a revision finding"]
+    D -->|Yes| F["Report no literal discrepancy"]
+    C --> G["Keep manual review available"]
+    E --> G
+    F --> G
+    G --> H["Run independent examples"]

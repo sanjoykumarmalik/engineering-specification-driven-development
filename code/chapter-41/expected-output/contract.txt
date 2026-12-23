@@ -1,0 +1,5 @@
+PASS default enabled
+PASS refinement disabled
+PASS one pass and Boolean activation
+PASS unrelated decisions preserved
+PASS initial configuration restored

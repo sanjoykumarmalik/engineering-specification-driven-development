@@ -1,0 +1,10 @@
+flowchart TD
+    A["Two carts share A and B"] --> B{"How are rows requested?"}
+    B -->|Caller order| C["X holds A and Y holds B"]
+    C --> D["Each waits for the other"]
+    B -->|Shared order| E["X wins A"]
+    B -->|Shared order| F["Y wins A"]
+    E --> G["Winner can request B"]
+    F --> G
+    G --> H["Commit or roll back"]
+    H --> I["Waiting writer rechecks stock"]

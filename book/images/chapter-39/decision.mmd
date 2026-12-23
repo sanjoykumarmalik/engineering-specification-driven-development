@@ -1,0 +1,10 @@
+flowchart TD
+    A["Identify candidate and examples"] --> B{"Current automated evidence?"}
+    B -->|No| C["Run or repair independent checks"]
+    C --> A
+    B -->|Yes| D["Observe the operator using the result"]
+    D --> E{"Meaning understood?"}
+    E -->|No| F["Record a gap and revise"]
+    F --> A
+    E -->|Yes| G["Audit milestone against original intent"]
+    G --> H["Record a scoped decision"]

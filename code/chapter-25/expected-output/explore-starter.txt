@@ -1,0 +1,3 @@
+First discrepancy for offer/M/3/R accept/A/4 accept/R/4
+Expected OFFERED,DENIED,ACCEPTED owner=R pending=- v5, saw OFFERED,ACCEPTED,STALE owner=A pending=- v5
+Checks = 20, failures = 20

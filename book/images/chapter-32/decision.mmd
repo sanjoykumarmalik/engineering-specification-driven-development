@@ -1,0 +1,9 @@
+flowchart TD
+    A["Read clause register"] --> B{"Distinct, well-formed pairs?"}
+    B -->|No| C["Return the first defect"]
+    B -->|Yes| D["Look up the real scenarios"]
+    D --> E{"Do they distinguish the rule?"}
+    E -->|No| F["Revise evidence with the owner"]
+    F --> A
+    E -->|Yes| G["Run the independent examples"]
+    G --> H["Record the observed candidate"]

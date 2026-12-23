@@ -1,0 +1,10 @@
+PASS C01-missing
+PASS C02-foreign-PLACED
+PASS C02-foreign-PACKING
+PASS C02-foreign-DISPATCHED
+PASS C02-foreign-CANCELLED
+PASS C03-placed
+PASS C04-packing
+PASS C05-dispatched
+PASS C06-cancelled
+Checks = 9, failures = 0

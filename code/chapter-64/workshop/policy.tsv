@@ -1,0 +1,9 @@
+from	event	to
+OPEN	request	LOGGED
+LOGGED	refuse	DENIED
+LOGGED	permit	ALLOWED
+ALLOWED	dispatch	SENT
+SENT	receipt	APPLIED
+SENT	timeout	UNKNOWN
+UNKNOWN	lookup	APPLIED
+APPLIED	close	SETTLED

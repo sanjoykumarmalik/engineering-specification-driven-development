@@ -1,0 +1,9 @@
+flowchart TD
+    A["Existing desk and new request"] --> B["Map observed behavior"]
+    B --> C{"Evidence for each assumption?"}
+    C -->|No| D["Record an open decision"]
+    C -->|Yes| E["Retain a scoped observation"]
+    D --> F["Review the project brief"]
+    E --> F
+    F --> G["Create a roadmap"]
+    G --> H["Discuss the first phase"]

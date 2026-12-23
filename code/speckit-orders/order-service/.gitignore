@@ -1,0 +1,7 @@
+target/
+.env
+.idea/
+*.log
+.env.*
+.claude/settings.local.json
+.vscode/*.local.json

@@ -1,0 +1,8 @@
+flowchart TD
+    A["Observe one offer"] --> B{"Observation before creation?"}
+    B -->|Yes| C["Report clock inconsistency"]
+    B -->|No| D{"Still pending?"}
+    D -->|No| E["No new reminder"]
+    D -->|Yes| F{"At least 300 seconds?"}
+    F -->|No| G["Wait"]
+    F -->|Yes| H["Evaluate reminder identity"]

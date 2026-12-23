@@ -1,0 +1,3 @@
+First discrepancy for submit countersign edit
+Expected STALE, saw APPROVED
+Checks = 72, failures = 5

@@ -1,0 +1,9 @@
+PASS C01
+FAIL C02 expected any=1/1 all=0/1, saw any=1/1 all=1/1
+FAIL C03 expected any=0/1 all=0/1, saw any=0/1 all=1/1
+PASS C04
+PASS C05
+PASS C06
+PASS C07
+PASS C08
+Cases = 8, failures = 2

@@ -1,0 +1,3 @@
+First discrepancy for R1/A/C R2/C/D
+Expected WRONG R1, saw MATCH
+Checks = 16, failures = 11

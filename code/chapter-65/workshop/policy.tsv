@@ -1,0 +1,9 @@
+from	event	to
+UNBOUND	reserve	RESERVED
+RESERVED	create	LINKED
+RESERVED	uncertain	LOOKUP
+LOOKUP	found	LINKED
+LINKED	assign	LINKED
+LINKED	concurrent	CONFLICT
+CONFLICT	resolve	LINKED
+LINKED	duplicate	DETACHED

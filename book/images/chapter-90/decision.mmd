@@ -1,0 +1,12 @@
+flowchart TD
+    A["Checkout result"] --> B{"Reply observed?"}
+    B -->|No| C["Stop automatic resubmission"]
+    B -->|Yes| D{"Which result?"}
+    D -->|201| E["Match order and stock"]
+    D -->|409| F["Check prior state survived"]
+    D -->|Other| C
+    C --> G["Reconcile with operator"]
+    E --> H{"Evidence complete?"}
+    F --> H
+    H -->|No| G
+    H -->|Yes| I["Close this rehearsal case"]

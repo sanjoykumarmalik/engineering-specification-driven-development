@@ -1,0 +1,3 @@
+First discrepancy for ok/json/APPROVED/1
+Expected INCONSISTENT, saw NO_FINDING
+Checks = 80, failures = 20

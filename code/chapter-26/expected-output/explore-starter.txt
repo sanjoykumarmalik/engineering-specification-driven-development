@@ -1,0 +1,3 @@
+First discrepancy for withdraw/M/4 accept/R/4
+Expected WITHDRAWN,STALE M/-/5, saw DENIED,ACCEPTED R/-/5
+Checks = 42, failures = 21

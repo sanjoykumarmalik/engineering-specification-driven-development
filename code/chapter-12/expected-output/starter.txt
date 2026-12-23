@@ -1,0 +1,9 @@
+PASS C01
+FAIL C02 expected A,B,C, saw A,B
+FAIL C03 expected A,B,C,D, saw A,B,C
+PASS C04
+PASS C05
+PASS C06
+PASS C07
+FAIL C08 expected A,B,C,D, saw A,B
+Cases = 8, failures = 3

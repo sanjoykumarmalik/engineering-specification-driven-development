@@ -1,0 +1,11 @@
+flowchart TD
+    A["Describe the actual effect"] --> B{"Recognized class?"}
+    B -->|No| C["Ask owner to classify"]
+    B -->|Yes| D{"Owner identified?"}
+    D -->|No| E["Assign responsibility"]
+    D -->|Yes| F{"Display or write?"}
+    F -->|No| G["Review text"]
+    F -->|Yes| H["Observe a refusal"]
+    H --> I{"Persistent mutation?"}
+    I -->|Yes| J["Rehearse recovery"]
+    I -->|No| K["Review display evidence"]

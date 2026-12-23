@@ -1,0 +1,10 @@
+flowchart TD
+    A["Receive plan and pass count"] --> B{"Supported header?"}
+    B -->|No| C["Fail without writing"]
+    B -->|Yes| D{"Owns REM-01?"}
+    D -->|No| E["Leave plan unchanged"]
+    D -->|Yes| F{"Managed note status"}
+    F -->|Conflicting| C
+    F -->|Current| E
+    F -->|Absent| G["Add note inside verification"]
+    G --> H["Validate and compare again"]

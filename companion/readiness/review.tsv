@@ -1,0 +1,6 @@
+scope	pass	pilot-brief
+owner	pass	duty-roster
+isolation	pass	collision-test
+refusal	pass	reversed-pair
+recovery	pass	restore-run
+support	pass	handover-note

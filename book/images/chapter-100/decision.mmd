@@ -1,0 +1,12 @@
+flowchart TD
+    A["Proposal"] --> B["Scenario delta"]
+    A --> C["Design"]
+    B --> D["Reservation checks"]
+    C --> D
+    D --> E{"Policy rows match?"}
+    E -->|No| F["Return to reviewer"]
+    E -->|Yes| G["Review tasks and implement"]
+    G --> H["Run Maven verification"]
+    H --> I{"Named results pass?"}
+    I -->|No| F
+    I -->|Yes| J["Review release scope"]

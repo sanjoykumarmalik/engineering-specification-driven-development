@@ -1,0 +1,9 @@
+from	event	to
+RAW	decode	PARSED
+PARSED	invalid	REFUSED
+PARSED	validate	VALIDATED
+VALIDATED	unsupported	REFUSED
+VALIDATED	resolve	BOUND
+BOUND	deny	BLOCKED
+BOUND	allow	ELIGIBLE
+ELIGIBLE	record	RECORDED

@@ -1,0 +1,9 @@
+PASS C01
+PASS C02
+PASS C03
+FAIL C04 expected REVIEW desk/show, saw DISJOINT
+FAIL C05 expected REVIEW desk/hide,desk/show, saw REVIEW desk/show
+PASS C06
+PASS C07
+PASS C08
+Cases = 8, failures = 2

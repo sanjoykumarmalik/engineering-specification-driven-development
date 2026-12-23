@@ -1,0 +1,10 @@
+flowchart TD
+    A["Record clean baseline"] --> B["Apply team and personal layers"]
+    B --> C["Check roles, template and Build"]
+    C --> D{"Expected behavior preserved?"}
+    D -->|No| E["Classify the difference"]
+    D -->|Yes| F["Remove the changes"]
+    E --> F
+    F --> G{"Original behavior restored?"}
+    G -->|No| H["Investigate retained state"]
+    G -->|Yes| I["Compare with candidate installation"]

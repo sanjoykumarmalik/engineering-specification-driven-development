@@ -1,0 +1,11 @@
+flowchart TD
+    A["Buyer asks for a complete basket"] --> B{"First milestone?"}
+    B -->|Later| C["Record owner and open decision"]
+    B -->|Now| D["Write an observable requirement"]
+    D --> E{"What would contradict it?"}
+    E -->|Unclear| F["Ask for a counterexample"]
+    F --> D
+    E -->|Known| G["Assign a phase and evidence"]
+    G --> H{"All promises accounted for?"}
+    H -->|No| D
+    H -->|Yes| I["Review the roadmap"]

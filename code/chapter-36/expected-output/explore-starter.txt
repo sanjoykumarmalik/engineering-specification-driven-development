@@ -1,0 +1,3 @@
+First discrepancy for pending/0/300
+Expected DUE, saw WAIT
+Checks = 123, failures = 41

@@ -1,0 +1,1 @@
+An early payment followed by a due scan retains three available, marks the order paid and produces no cancellation event. A first receipt at equality is referred, leaving the order pending until a successful scan. The simulator counts cancellation events alone.

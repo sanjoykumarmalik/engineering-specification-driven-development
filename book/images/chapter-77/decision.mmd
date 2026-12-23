@@ -1,0 +1,9 @@
+flowchart TD
+    sSOURCE["SOURCE"] -->|identify| sKNOWN["KNOWN"]
+    sKNOWN["KNOWN"] -->|parse| sEXTRACTED["EXTRACTED"]
+    sEXTRACTED["EXTRACTED"] -->|ambiguous| sREJECTED["REJECTED"]
+    sEXTRACTED["EXTRACTED"] -->|map| sMAPPED["MAPPED"]
+    sMAPPED["MAPPED"] -->|loss| sREJECTED["REJECTED"]
+    sMAPPED["MAPPED"] -->|compare| sCHECKED["CHECKED"]
+    sCHECKED["CHECKED"] -->|emit| sREADY["READY"]
+    sREADY["READY"] -->|upgrade| sSTALE["STALE"]

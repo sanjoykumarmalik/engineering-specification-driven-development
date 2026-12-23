@@ -1,0 +1,9 @@
+flowchart TD
+    sDEV["DEV"] -->|package| sSEALED["SEALED"]
+    sSEALED["SEALED"] -->|verify| sTESTED["TESTED"]
+    sTESTED["TESTED"] -->|unsafe| sHOLD["HOLD"]
+    sTESTED["TESTED"] -->|pilot| sCANARY["CANARY"]
+    sCANARY["CANARY"] -->|regression| sROLLBACK["ROLLBACK"]
+    sROLLBACK["ROLLBACK"] -->|restore| sRESTORED["RESTORED"]
+    sCANARY["CANARY"] -->|accept| sRELEASED["RELEASED"]
+    sRELEASED["RELEASED"] -->|retire| sRETIRED["RETIRED"]

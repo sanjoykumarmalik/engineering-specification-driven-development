@@ -1,0 +1,44 @@
+openapi: 3.1.0
+info:
+  title: North first escalation teaching contract
+  version: 1.0.0
+paths:
+  /episodes/{episode}/first-delivery:
+    put:
+      operationId: acceptFirstDelivery
+      description: Tenant comes from trusted application context. First accepted recipient remains bound.
+      parameters:
+        - in: path
+          name: episode
+          required: true
+          schema: {type: string, minLength: 1}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [recipient]
+              properties:
+                recipient: {type: string, minLength: 1}
+      responses:
+        '201':
+          description: Created the instruction
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Receipt'}
+        '200':
+          description: Existing identical instruction
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Receipt'}
+        '409':
+          description: Recipient differs from the one already bound
+components:
+  schemas:
+    Receipt:
+      type: object
+      required: [number]
+      properties:
+        number: {type: integer, minimum: 1}

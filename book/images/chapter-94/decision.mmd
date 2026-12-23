@@ -1,0 +1,10 @@
+flowchart TD
+    A["Run foundation"] --> B{"Migration witnessed?"}
+    B -->|No| X["Diagnose environment or schema"]
+    B -->|Yes| C["Run red baseline"]
+    C --> D{"Three expected failures?"}
+    D -->|No| Y["Retain evidence and investigate"]
+    D -->|Yes| E["Record inputs and repair"]
+    E --> F{"Nine pass and inputs agree?"}
+    F -->|No| Y
+    F -->|Yes| G["Review before release exercise"]

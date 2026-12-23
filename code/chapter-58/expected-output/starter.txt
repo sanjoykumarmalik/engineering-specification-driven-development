@@ -1,0 +1,9 @@
+PASS C01
+PASS C02
+PASS C03
+FAIL C04 expected REPAIR PROJECT, saw PRESET kit
+FAIL C05 expected REPAIR PRESET, saw CORE standard
+PASS C06
+FAIL C07 expected REPAIR CORE, saw MISSING
+PASS C08
+Cases = 8, failures = 3

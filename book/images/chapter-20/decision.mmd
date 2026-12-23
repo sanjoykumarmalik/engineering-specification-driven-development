@@ -1,0 +1,10 @@
+flowchart TD
+    A["Freeze task and protected evidence"] --> B["Start clean attempt"]
+    B --> C{"Integrity intact?"}
+    C -->|No| D["X · Disqualified"]
+    C -->|Yes| E{"Independent behavior checks pass?"}
+    E -->|Yes| F["P · Verified pass"]
+    E -->|No| G["F · Behavioral failure"]
+    D --> H["Retain all attempts by task"]
+    F --> H
+    G --> H

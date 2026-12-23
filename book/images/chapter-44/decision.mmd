@@ -1,0 +1,10 @@
+flowchart TD
+    A["Freeze approved examples"] --> B["Prepare two isolated installations"]
+    B --> C["Run the same contract suite"]
+    C --> D{"Each meets the expected results?"}
+    D -->|No| E["Locate the first differing boundary"]
+    E --> F["Retain evidence and defer adoption"]
+    D -->|Yes| G["Disable and restore in a trial copy"]
+    G --> H{"Original plan recovered?"}
+    H -->|No| F
+    H -->|Yes| I["Consider a supervised pilot"]

@@ -1,0 +1,9 @@
+PASS C01
+FAIL C02 expected ERROR, saw REVIEW
+PASS C03
+PASS C04
+PASS C05
+FAIL C06 expected ERROR, saw BLOCK
+PASS C07
+PASS C08
+Cases = 8, failures = 2

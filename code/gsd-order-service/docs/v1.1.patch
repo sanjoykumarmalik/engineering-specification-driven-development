@@ -1,0 +1,426 @@
+diff --git a/pom.xml b/pom.xml
+index 1db8f97..1d14dbd 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -26,6 +26,7 @@
+     </dependencies>
+   </dependencyManagement>
+   <dependencies>
++    <dependency><groupId>org.springframework.kafka</groupId><artifactId>spring-kafka</artifactId></dependency>
+     <dependency>
+       <groupId>org.springframework.boot</groupId>
+       <artifactId>spring-boot-starter-web</artifactId>
+@@ -86,6 +87,16 @@
+     </plugins>
+   </build>
+   <profiles>
++    <profile>
++      <id>docs</id>
++      <dependencies>
++        <dependency>
++          <groupId>org.springdoc</groupId>
++          <artifactId>springdoc-openapi-starter-webmvc-api</artifactId>
++          <version>2.8.13</version>
++        </dependency>
++      </dependencies>
++    </profile>
+     <profile>
+       <id>containers</id>
+       <properties><useContainers>true</useContainers></properties>
+diff --git a/src/main/java/com/example/orders/api/ApiExceptionHandler.java b/src/main/java/com/example/orders/api/ApiExceptionHandler.java
+index 8b811f0..10febeb 100644
+--- a/src/main/java/com/example/orders/api/ApiExceptionHandler.java
++++ b/src/main/java/com/example/orders/api/ApiExceptionHandler.java
+@@ -1,5 +1,6 @@
+ package com.example.orders.api;
+ 
++import com.example.orders.application.OrderService;
+ import com.example.orders.domain.OrderNotCancellableException;
+ import java.util.*;
+ import org.springframework.dao.OptimisticLockingFailureException;
+@@ -33,6 +34,11 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
+         return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, "Order not found.");
+     }
+ 
++    @ExceptionHandler(OrderService.KeyReuse.class)
++    public ProblemDetail reuse() {
++        return ProblemDetail.forStatusAndDetail(HttpStatus.UNPROCESSABLE_ENTITY, "Key already used with another request.");
++    }
++
+     @ExceptionHandler({OrderNotCancellableException.class, OptimisticLockingFailureException.class})
+     public ProblemDetail conflict() {
+         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, "Check current order status.");
+diff --git a/src/main/java/com/example/orders/api/OrderController.java b/src/main/java/com/example/orders/api/OrderController.java
+index 9239a23..3f0d3f8 100644
+--- a/src/main/java/com/example/orders/api/OrderController.java
++++ b/src/main/java/com/example/orders/api/OrderController.java
+@@ -16,8 +16,9 @@ public class OrderController {
+     public OrderController(OrderService orders) { this.orders = orders; }
+ 
+     @PostMapping
+-    public ResponseEntity<Receipt> create(@Valid @RequestBody CreateOrder request) {
+-        var receipt = orders.place(request);
++    public ResponseEntity<Receipt> create(@Valid @RequestBody CreateOrder request,
++            @RequestHeader(value="Idempotency-Key", required=false) UUID key) {
++        var receipt = orders.place(request, key);
+         return ResponseEntity.created(URI.create("/api/orders/" + receipt.id())).body(receipt);
+     }
+ 
+diff --git a/src/main/java/com/example/orders/application/OrderService.java b/src/main/java/com/example/orders/application/OrderService.java
+index c884145..4f61607 100644
+--- a/src/main/java/com/example/orders/application/OrderService.java
++++ b/src/main/java/com/example/orders/application/OrderService.java
+@@ -3,27 +3,65 @@ package com.example.orders.application;
+ import com.example.orders.api.dto.*;
+ import com.example.orders.domain.Order;
+ import com.example.orders.persistence.OrderRepository;
++import com.fasterxml.jackson.core.JsonProcessingException;
++import com.fasterxml.jackson.databind.ObjectMapper;
+ import java.time.Clock;
+ import java.util.*;
+ import org.springframework.data.domain.PageRequest;
++import org.springframework.jdbc.core.JdbcTemplate;
+ import org.springframework.stereotype.Service;
+ import org.springframework.transaction.annotation.Transactional;
+ 
+ @Service
+ public class OrderService {
++    public static final class KeyReuse extends RuntimeException {}
+     public record Results(List<Receipt> items, int page, int size, long totalElements) {}
+     private final OrderRepository orders;
++    private final JdbcTemplate db;
+     private final Clock clock;
++    private final ObjectMapper json;
+ 
+-    public OrderService(OrderRepository orders, Clock clock) {
++    public OrderService(OrderRepository orders, JdbcTemplate db, Clock clock, ObjectMapper json) {
+         this.orders = orders;
++        this.db = db;
+         this.clock = clock;
++        this.json = json;
+     }
+ 
+     @Transactional
+-    public Receipt place(CreateOrder request) {
+-        var lines = request.lines().stream().map(CreateOrder.Item::domain).toList();
+-        return Receipt.from(orders.saveAndFlush(Order.create(request.customerId(), lines, clock.instant())));
++    public Receipt place(CreateOrder request, UUID key) {
++        try {
++            UUID customer = request.customerId();
++            String body = json.writeValueAsString(request);
++            if (key != null) {
++                // Wait for this customer/key pair before checking its committed receipt.
++                db.queryForObject("select pg_advisory_xact_lock(hashtextextended(?, 0))",
++                        (rs, n) -> true, customer + "/" + key);
++                db.update("delete from replay where customer_id=? and request_key=? and expires_at <= clock_timestamp()",
++                        customer, key);
++                var previous = db.queryForList("select request_body,response_body from replay where customer_id=? and request_key=?",
++                        customer, key);
++                if (!previous.isEmpty()) {
++                    var entry = previous.getFirst();
++                    if (!body.equals(entry.get("request_body"))) throw new KeyReuse();
++                    return json.readValue((String) entry.get("response_body"), Receipt.class);
++                }
++            }
++            var lines = request.lines().stream().map(CreateOrder.Item::domain).toList();
++            var order = orders.saveAndFlush(Order.create(customer, lines, clock.instant()));
++            var receipt = Receipt.from(order);
++            var event = UUID.randomUUID();
++            String payload = json.writeValueAsString(Map.of("eventId", event, "type", "OrderPlaced",
++                    "orderId", order.id(), "occurredAt", order.createdAt(), "schemaVersion", 1));
++            db.update("insert into outbox(event_id,order_id,payload) values (?,?,?)", event, order.id(), payload);
++            if (key != null) {
++                db.update("insert into replay values (?,?,?,?,clock_timestamp()+interval '24 hours')",
++                        customer, key, body, json.writeValueAsString(receipt));
++            }
++            return receipt;
++        } catch (JsonProcessingException e) {
++            throw new IllegalStateException("Cannot store or recover receipt", e);
++        }
+     }
+ 
+     @Transactional(readOnly = true)
+diff --git a/src/main/java/com/example/orders/application/OutboxRelay.java b/src/main/java/com/example/orders/application/OutboxRelay.java
+new file mode 100644
+index 0000000..440226e
+--- /dev/null
++++ b/src/main/java/com/example/orders/application/OutboxRelay.java
+@@ -0,0 +1,23 @@
++package com.example.orders.application;
++
++import org.springframework.jdbc.core.JdbcTemplate;
++import org.springframework.stereotype.Service;
++import org.springframework.transaction.annotation.Transactional;
++
++@Service
++public class OutboxRelay {
++    public interface Publisher { void send(String orderId, String payload) throws Exception; }
++    private final JdbcTemplate db;
++
++    public OutboxRelay(JdbcTemplate db) { this.db = db; }
++
++    @Transactional(rollbackFor = Exception.class)
++    public boolean publishOne(Publisher publisher) throws Exception {
++        var rows = db.queryForList("select * from outbox where sent_at is null order by event_id limit 1 for update skip locked");
++        if (rows.isEmpty()) return false;
++        var row = rows.getFirst();
++        publisher.send(row.get("order_id").toString(), (String) row.get("payload"));
++        db.update("update outbox set sent_at=clock_timestamp() where event_id=?", row.get("event_id"));
++        return true;
++    }
++}
+diff --git a/src/main/java/com/example/orders/config/KafkaDelivery.java b/src/main/java/com/example/orders/config/KafkaDelivery.java
+new file mode 100644
+index 0000000..86341a7
+--- /dev/null
++++ b/src/main/java/com/example/orders/config/KafkaDelivery.java
+@@ -0,0 +1,27 @@
++package com.example.orders.config;
++
++import com.example.orders.application.OutboxRelay;
++import java.util.concurrent.TimeUnit;
++import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
++import org.springframework.kafka.core.KafkaTemplate;
++import org.springframework.scheduling.annotation.*;
++import org.springframework.context.annotation.Configuration;
++
++@Configuration
++@EnableScheduling
++@ConditionalOnProperty(name="orders.relay.enabled", havingValue="true")
++public class KafkaDelivery {
++    private final OutboxRelay relay;
++    private final KafkaTemplate<String, String> kafka;
++
++    public KafkaDelivery(OutboxRelay relay, KafkaTemplate<String, String> kafka) {
++        this.relay = relay;
++        this.kafka = kafka;
++    }
++
++    @Scheduled(fixedDelay = 1000)
++    public void deliver() throws Exception {
++        relay.publishOne((id, payload) ->
++                kafka.send("order-placed.v1", id, payload).get(10, TimeUnit.SECONDS));
++    }
++}
+diff --git a/src/main/resources/application.properties b/src/main/resources/application.properties
+index 103d374..d711ada 100644
+--- a/src/main/resources/application.properties
++++ b/src/main/resources/application.properties
+@@ -7,3 +7,5 @@ spring.jpa.open-in-view=false
+ spring.jackson.deserialization.accept-float-as-int=false
+ spring.jackson.deserialization.fail-on-unknown-properties=true
+ spring.mvc.problemdetails.enabled=true
++spring.kafka.producer.acks=all
++orders.relay.enabled=false
+diff --git a/src/main/resources/db/migration/V3__outbox.sql b/src/main/resources/db/migration/V3__outbox.sql
+new file mode 100644
+index 0000000..7f1f444
+--- /dev/null
++++ b/src/main/resources/db/migration/V3__outbox.sql
+@@ -0,0 +1,7 @@
++create table outbox (
++    event_id uuid primary key,
++    order_id uuid not null unique references orders(id),
++    payload text not null,
++    sent_at timestamptz
++);
++create index pending_events on outbox(event_id) where sent_at is null;
+diff --git a/src/main/resources/db/migration/V4__replay.sql b/src/main/resources/db/migration/V4__replay.sql
+new file mode 100644
+index 0000000..5cd3672
+--- /dev/null
++++ b/src/main/resources/db/migration/V4__replay.sql
+@@ -0,0 +1,8 @@
++create table replay (
++    customer_id uuid not null,
++    request_key uuid not null,
++    request_body text not null,
++    response_body text not null,
++    expires_at timestamptz not null,
++    primary key(customer_id,request_key)
++);
+diff --git a/src/test/java/com/example/orders/OrderApiTest.java b/src/test/java/com/example/orders/OrderApiTest.java
+index fb8a8d4..6e2b9b5 100644
+--- a/src/test/java/com/example/orders/OrderApiTest.java
++++ b/src/test/java/com/example/orders/OrderApiTest.java
+@@ -1,5 +1,6 @@
+ package com.example.orders;
+ 
++import com.example.orders.application.OutboxRelay;
+ import com.fasterxml.jackson.databind.*;
+ import org.junit.jupiter.api.*;
+ import org.springframework.beans.factory.annotation.Autowired;
+@@ -9,6 +10,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
+ import org.springframework.test.context.*;
+ import org.springframework.test.web.servlet.*;
+ import java.util.*;
++import java.util.concurrent.*;
+ import static org.assertj.core.api.Assertions.*;
+ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+@@ -34,27 +36,30 @@ class OrderApiTest {
+     private final MockMvc mvc;
+     private final ObjectMapper json;
+     private final JdbcTemplate db;
++    private final OutboxRelay relay;
+ 
+-    @Autowired OrderApiTest(MockMvc mvc, ObjectMapper json, JdbcTemplate db) {
++    @Autowired OrderApiTest(MockMvc mvc, ObjectMapper json, JdbcTemplate db, OutboxRelay relay) {
+         this.mvc = mvc;
+         this.json = json;
+         this.db = db;
++        this.relay = relay;
+     }
+ 
+-    @BeforeEach void reset() { db.execute("truncate order_lines, orders"); }
++    @BeforeEach void reset() { db.execute("truncate replay, outbox, order_lines, orders"); }
+ 
+     String body(UUID customer, String items) {
+         return """
+                 {"customerId":"%s","lines":[%s]}""".formatted(customer, items);
+     }
+ 
+-    ResultActions send(String body) throws Exception {
++    ResultActions send(String body, UUID key) throws Exception {
+         var request = post(PATH).contentType(APPLICATION_JSON).content(body);
++        if (key != null) request.header("Idempotency-Key", key);
+         return mvc.perform(request);
+     }
+ 
+-    JsonNode create(UUID customer) throws Exception {
+-        var result = send(body(customer, LINE)).andExpect(status().isCreated()).andReturn();
++    JsonNode create(UUID customer, UUID key) throws Exception {
++        var result = send(body(customer, LINE), key).andExpect(status().isCreated()).andReturn();
+         var receipt = json.readTree(result.getResponse().getContentAsByteArray());
+         assertThat(result.getResponse().getHeader("Location")).isEqualTo(PATH + "/" + receipt.required("id").asText());
+         return receipt;
+@@ -62,7 +67,7 @@ class OrderApiTest {
+ 
+     @Test @DisplayName("ORD-01 ORD-02 place, retrieve and reject a missing UUID")
+     void fetch() throws Exception {
+-        var receipt = create(CUSTOMER);
++        var receipt = create(CUSTOMER, null);
+         assertThat(receipt.required("total").asText()).isEqualTo("19.98");
+         assertThat(receipt.required("currency").asText()).isEqualTo("EUR");
+         mvc.perform(get(PATH + "/" + receipt.get("id").asText())).andExpect(status().isOk())
+@@ -73,12 +78,12 @@ class OrderApiTest {
+ 
+     @Test @DisplayName("NFR-01 missing lines, invalid quantity, lower-case and mixed currencies")
+     void problems() throws Exception {
+-        send(body(CUSTOMER,"")).andExpect(status().isBadRequest())
++        send(body(CUSTOMER,""), null).andExpect(status().isBadRequest())
+                 .andExpect(content().contentTypeCompatibleWith(APPLICATION_PROBLEM_JSON))
+                 .andExpect(jsonPath("$.errors[0].field").value("lines"));
+         for (String items : List.of(LINE.replace("EUR","eur"), LINE.replace("EUR","ZZZ"),
+                 LINE.replace(":2,",":0,"), LINE + "," + LINE.replace("EUR","USD"))) {
+-            send(body(CUSTOMER,items)).andExpect(status().isBadRequest())
++            send(body(CUSTOMER,items), null).andExpect(status().isBadRequest())
+                     .andExpect(content().contentTypeCompatibleWith(APPLICATION_PROBLEM_JSON));
+         }
+         assertThat(db.queryForObject("select count(*) from orders", Long.class)).isZero();
+@@ -87,7 +92,7 @@ class OrderApiTest {
+     @Test @DisplayName("ORD-03 placed and confirmed cancel once, shipped refuses")
+     void transitions() throws Exception {
+         for (String state : List.of("PLACED","CONFIRMED","SHIPPED")) {
+-            var id = UUID.fromString(create(CUSTOMER).get("id").asText());
++            var id = UUID.fromString(create(CUSTOMER,null).get("id").asText());
+             db.update("update orders set status=? where id=?", state,id);
+             String path = PATH + "/" + id;
+             if (state.equals("SHIPPED")) {
+@@ -106,9 +111,9 @@ class OrderApiTest {
+ 
+     @Test @DisplayName("ORD-04 customer isolation, stable pages and size limit")
+     void paging() throws Exception {
+-        var first = create(CUSTOMER).get("id").asText();
+-        var second = create(CUSTOMER).get("id").asText();
+-        create(UUID.randomUUID());
++        var first = create(CUSTOMER, null).get("id").asText();
++        var second = create(CUSTOMER, null).get("id").asText();
++        create(UUID.randomUUID(),null);
+         db.update("update orders set created_at=timestamp '2025-01-01' where id=?", UUID.fromString(first));
+         var path = PATH + "?customerId=" + CUSTOMER;
+         mvc.perform(get(path + "&size=1")).andExpect(status().isOk())
+@@ -121,9 +126,69 @@ class OrderApiTest {
+                 .andExpect(jsonPath("$.items[0].id").value(Collections.max(List.of(first,second))));
+     }
+ 
++    @Test @DisplayName("KEY-01 lost reply, changed payload, customer scope and expiry")
++    void replay() throws Exception {
++        var key = UUID.randomUUID();
++        var receipt = create(CUSTOMER,key);
++        mvc.perform(post(PATH + "/" + receipt.get("id").asText() + "/cancel")).andExpect(status().isNoContent());
++        assertThat(create(CUSTOMER,key)).isEqualTo(receipt);
++        send(body(CUSTOMER, LINE.replace("9.99","8.00")),key).andExpect(status().isUnprocessableEntity());
++        assertThat(create(UUID.randomUUID(),key)).isNotEqualTo(receipt);
++        db.update("update replay set expires_at=clock_timestamp()-interval '1 second'");
++        assertThat(create(CUSTOMER,key)).isNotEqualTo(receipt);
++    }
++
++    @Test @DisplayName("KEY-01 concurrent attempts produce one order and one event")
++    void race() throws Exception {
++        var key = UUID.randomUUID();
++        var start = new CyclicBarrier(2);
++        try (var pool = Executors.newFixedThreadPool(2)) {
++            Callable<JsonNode> call = () -> {
++                start.await(5, TimeUnit.SECONDS);
++                return create(CUSTOMER,key);
++            };
++            var a = pool.submit(call);
++            var b = pool.submit(call);
++            assertThat(a.get(15,TimeUnit.SECONDS)).isEqualTo(b.get(15,TimeUnit.SECONDS));
++        }
++        assertThat(db.queryForObject("select count(*) from orders", Long.class)).isOne();
++        assertThat(db.queryForObject("select count(*) from outbox", Long.class)).isOne();
++    }
++
++    @Test @DisplayName("EVT-01 event failure rolls back the parent")
++    void rollback() throws Exception {
++        db.execute("alter table outbox add constraint stop_event check(false)");
++        try {
++            send(body(CUSTOMER,LINE),UUID.randomUUID()).andExpect(status().isInternalServerError())
++                    .andExpect(content().contentTypeCompatibleWith(APPLICATION_PROBLEM_JSON));
++            assertThat(db.queryForObject("select count(*) from orders", Long.class)).isZero();
++            assertThat(db.queryForObject("select count(*) from replay", Long.class)).isZero();
++        } finally {
++            db.execute("alter table outbox drop constraint stop_event");
++        }
++    }
++
++    @Test @DisplayName("EVT-02 after lost acknowledgement reuse event ID")
++    void redelivery() throws Exception {
++        var id = create(CUSTOMER, null).get("id").asText();
++        var payloads = new ArrayList<String>();
++        assertThatThrownBy(() -> relay.publishOne((k,p) -> {
++            payloads.add(p);
++            throw new TimeoutException();
++        })).isInstanceOf(TimeoutException.class);
++        assertThat(relay.publishOne((k,p) -> {
++            assertThat(k).isEqualTo(id);
++            payloads.add(p);
++        })).isTrue();
++        assertThat(payloads).hasSize(2);
++        assertThat(payloads.getFirst()).isEqualTo(payloads.getLast());
++        assertThat(json.readTree(payloads.getFirst()).required("type").asText()).isEqualTo("OrderPlaced");
++        assertThat(relay.publishOne((k,p) -> fail("Unexpected third delivery"))).isFalse();
++    }
++
+     @Test @DisplayName("ORD-02 actual HTTP request over a random port")
+     void transport(@org.springframework.boot.test.web.server.LocalServerPort int port) throws Exception {
+-        var receipt = create(CUSTOMER);
++        var receipt = create(CUSTOMER,null);
+         var uri = java.net.URI.create("http://127.0.0.1:" + port + PATH + "/" + receipt.get("id").asText());
+         try (var client = java.net.http.HttpClient.newHttpClient()) {
+             var result = client.send(java.net.http.HttpRequest.newBuilder(uri)
+diff --git a/src/test/java/com/example/orders/OrderRepositoryTest.java b/src/test/java/com/example/orders/OrderRepositoryTest.java
+index 3b9d6c0..81dd542 100644
+--- a/src/test/java/com/example/orders/OrderRepositoryTest.java
++++ b/src/test/java/com/example/orders/OrderRepositoryTest.java
+@@ -28,7 +28,7 @@ class OrderRepositoryTest {
+     }
+     @AfterAll static void close() throws Exception { db.close(); }
+ 
+-    @Test @DisplayName("NFR-02 V1 and V2 and ordered embedded lines survive a reload")
++    @Test @DisplayName("NFR-02 V1 through V4 and ordered embedded lines survive a reload")
+     void reload(@Autowired OrderRepository repo, @Autowired TestEntityManager em) {
+         var first = new OrderLine("A", 3, BigDecimal.TEN, "EUR");
+         var last = new OrderLine("B", 2, BigDecimal.ONE, "EUR");

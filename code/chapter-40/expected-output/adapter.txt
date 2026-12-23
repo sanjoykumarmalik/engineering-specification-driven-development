@@ -1,0 +1,16 @@
+PASS configured script
+PASS two waves
+PASS baseline .planning/phases/01-reminder/01-01-PLAN.md
+PASS baseline .planning/phases/01-reminder/01-02-PLAN.md
+PASS first change
+PASS repeat is byte stable
+PASS unchanged front matter
+PASS refined plan structure
+PASS unrelated plan preserved
+PASS conflict rejected without edit
+PASS misplaced note
+PASS missing section
+PASS unsupported format
+PASS missing summaries detected
+PASS time model
+PASS ledger and pilot

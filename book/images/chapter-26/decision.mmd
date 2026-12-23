@@ -1,0 +1,8 @@
+flowchart TD
+    A["Meera owns the offer at revision 4"] --> B{"First committed command"}
+    B -->|Owner withdraws| C["Meera owns revision 5"]
+    B -->|Target accepts| D["Ravi owns revision 5"]
+    B -->|Wrong actor| E["Deny and preserve revision 4"]
+    E --> A
+    C --> F["Reject the late command at revision 4"]
+    D --> F

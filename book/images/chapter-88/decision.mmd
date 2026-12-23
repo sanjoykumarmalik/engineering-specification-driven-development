@@ -1,0 +1,16 @@
+stateDiagram-v2
+    state "Legacy order" as Legacy
+    state "Pending payment" as Pending
+    state "Paid" as Paid
+    state "Expired and released" as Expired
+    state "Manual review" as Review
+    [*] --> Legacy : No verified deadline
+    [*] --> Pending : Verified deadline
+    Legacy --> Review : Reconcile history
+    Pending --> Pending : Early scan
+    Pending --> Pending : Late payment referred
+    Pending --> Pending : Release rolled back
+    Pending --> Paid : Payment accepted before deadline
+    Pending --> Expired : Due release commits
+    Paid --> Paid : Any later scan
+    Expired --> Expired : Repeat scan

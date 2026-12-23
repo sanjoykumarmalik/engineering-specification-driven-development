@@ -1,0 +1,9 @@
+from	event	to
+START	interview	NEED
+NEED	baseline	MEASURED
+MEASURED	trial	RUNNING
+RUNNING	harm	STOPPED
+RUNNING	assess	REVIEW
+REVIEW	burden	REVISE
+REVIEW	benefit	EXPAND
+EXPAND	support	OWNED

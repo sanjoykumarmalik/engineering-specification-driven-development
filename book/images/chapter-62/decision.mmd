@@ -1,0 +1,9 @@
+flowchart TD
+    sDRAFT["DRAFT"] -->|submit| sQUEUED["QUEUED"]
+    sQUEUED["QUEUED"] -->|alias| sCONFLICT["CONFLICT"]
+    sQUEUED["QUEUED"] -->|countersign| sAPPROVED["APPROVED"]
+    sAPPROVED["APPROVED"] -->|edit| sSTALE["STALE"]
+    sSTALE["STALE"] -->|resubmit| sQUEUED["QUEUED"]
+    sAPPROVED["APPROVED"] -->|withdraw| sCANCELLED["CANCELLED"]
+    sAPPROVED["APPROVED"] -->|claim| sCLAIMED["CLAIMED"]
+    sCLAIMED["CLAIMED"] -->|receipt| sRECORDED["RECORDED"]

@@ -1,0 +1,3 @@
+First discrepancy for base merge weaken
+Expected CONFLICT, saw COMPOSED
+Checks = 49, failures = 1

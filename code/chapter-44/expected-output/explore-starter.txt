@@ -1,0 +1,3 @@
+First discrepancy for v1 read/r1/r1 edit/r1/r1 repeat/r1/r1 restore/r1/different
+Expected DRIFT restore, saw COMPATIBLE
+Checks = 40, failures = 10

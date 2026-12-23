@@ -1,0 +1,9 @@
+flowchart TD
+    A["Resolve Build settings"] --> B{"Selected review"}
+    B -->|Quick| C["Inspect quick set"]
+    B -->|Thorough| D["Compare thorough lens IDs"]
+    D --> E{"Base set plus ownership?"}
+    E -->|No| F["Check override and ID collisions"]
+    E -->|Yes| G["Inspect rendered review step"]
+    G --> H["Evaluate a known bad patch"]
+    C --> I["Ownership lens outside this set"]

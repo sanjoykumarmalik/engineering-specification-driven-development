@@ -1,0 +1,9 @@
+flowchart TD
+    sPLAN["PLAN"] -->|baseline| sGREEN["GREEN"]
+    sGREEN["GREEN"] -->|alter| sMUTATED["MUTATED"]
+    sMUTATED["MUTATED"] -->|invalid| sEXCLUDED["EXCLUDED"]
+    sMUTATED["MUTATED"] -->|detected| sKILLED["KILLED"]
+    sMUTATED["MUTATED"] -->|undetected| sSURVIVED["SURVIVED"]
+    sSURVIVED["SURVIVED"] -->|equivalent| sEXCLUDED["EXCLUDED"]
+    sSURVIVED["SURVIVED"] -->|distinct| sGAP["GAP"]
+    sGAP["GAP"] -->|retest| sKILLED["KILLED"]

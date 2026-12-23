@@ -1,0 +1,9 @@
+from	event	to
+NEW	submit	REVIEW
+REVIEW	crossTenant	REFUSED
+REVIEW	approve	ARMED
+ARMED	begin	ACTIVE
+ACTIVE	read	ACTIVE
+ACTIVE	revoke	STOPPED
+ACTIVE	expiry	STOPPED
+STOPPED	reconcile	CLOSED

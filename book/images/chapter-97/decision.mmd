@@ -1,0 +1,10 @@
+flowchart TD
+    A{"Git root matches?"}
+    A -->|No| B["Choose the intended project"]
+    A -->|Yes| C{"Both CLI roots match?"}
+    C -->|No| D["Inspect nearer roots and stores"]
+    C -->|Yes| E{"Change or main spec exists?"}
+    E -->|Yes| F["Preserve and identify prior work"]
+    E -->|No| G{"Profile and skills agree?"}
+    G -->|No| H["Review installation and scope"]
+    G -->|Yes| I["Begin the proposal interview"]

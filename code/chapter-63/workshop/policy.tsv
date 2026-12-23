@@ -1,0 +1,9 @@
+from	event	to
+RAW	inventory	LISTED
+LISTED	restricted	LOCAL
+LISTED	synthesize	DRAFT
+DRAFT	inspect	CLEARED
+CLEARED	append	DIRTY
+DIRTY	rebuild	DRAFT
+CLEARED	release	SENT
+SENT	review	FINISHED

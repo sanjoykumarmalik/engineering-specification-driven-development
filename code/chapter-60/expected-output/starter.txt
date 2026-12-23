@@ -1,0 +1,9 @@
+PASS C01
+FAIL C02 expected DENY, saw SHOW
+PASS C03
+PASS C04
+PASS C05
+PASS C06
+PASS C07
+PASS C08
+Cases = 8, failures = 1

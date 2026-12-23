@@ -1,0 +1,11 @@
+flowchart TD
+    A["Inspect the active checkout"] --> B{"Both modules present?"}
+    B -->|No| C["Review scope and installation"]
+    B -->|Yes| D{"Configuration and scripts ready?"}
+    D -->|No| E["Run setup or repair shared files"]
+    D -->|Yes| F{"Skills visible in session?"}
+    F -->|No| G["Reopen at the project root"]
+    F -->|Yes| H["Try a read-only question"]
+    C --> A
+    E --> A
+    G --> F

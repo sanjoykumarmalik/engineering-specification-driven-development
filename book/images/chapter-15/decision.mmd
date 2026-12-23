@@ -1,0 +1,6 @@
+flowchart TD
+    A["Candidate descriptors"] --> B["Check identity and version"]
+    B --> C["Check requested access"]
+    C --> D{"Unique order?"}
+    D -->|No| E["Keep current registry unchanged"]
+    D -->|Yes| F["Publish candidate execution plan"]

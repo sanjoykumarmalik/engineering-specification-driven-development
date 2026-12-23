@@ -1,0 +1,9 @@
+PASS C01
+FAIL C02 expected CHECK dev, saw OK
+PASS C03
+PASS C04
+PASS C05
+PASS C06
+FAIL C07 expected CHECK dev,pm, saw CHECK pm
+FAIL C08 expected CHECK po,qa, saw OK
+Cases = 8, failures = 3

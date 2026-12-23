@@ -1,0 +1,12 @@
+flowchart TD
+    A["Fresh checkout"] --> B["Clean Maven verification"]
+    A --> C["Isolated design examples"]
+    B -->|Success| D["Compare nine test identities"]
+    B -->|Failure| E["Investigate build"]
+    D -->|Mismatch| F["Hold for missing evidence"]
+    D -->|Match| G["Challenge copied reports"]
+    G -->|Missed fault| F
+    G -->|Detected| H["Record candidate digest"]
+    C --> I["Report design status separately"]
+    H --> J["Release review"]
+    I --> J

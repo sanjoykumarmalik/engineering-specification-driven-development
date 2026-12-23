@@ -1,0 +1,4 @@
+risk	scenario	method	observation
+AC2	Later shortage	ac2RollsBack	A remains five
+AC3	Last unit	ac3LastUnit	One accepted nineteen refused
+AC4	Creation record refused	ac4OutboxFailure	No committed purchase

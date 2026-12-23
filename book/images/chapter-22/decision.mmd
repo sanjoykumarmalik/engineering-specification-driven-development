@@ -1,0 +1,10 @@
+flowchart TD
+    A["Observe a behavior"] --> B{"Approved example exists?"}
+    B -->|Yes| C{"Behavior agrees?"}
+    B -->|No| D["Record assumption and owner"]
+    C -->|Yes| E["Propose stable guidance"]
+    C -->|No| F["Reproduce discrepancy"]
+    D --> G["Request decision"]
+    F --> G
+    G --> H["Approve a focused example"]
+    H --> C

@@ -1,0 +1,9 @@
+flowchart TD
+    A["All episodes in a closed window"] --> B{"Eligible for measurement?"}
+    B -->|No| C["Exclude from rate, retain pooled spend"]
+    B -->|Yes| D{"Observed within 30 seconds?"}
+    D -->|Yes| E["Count timely and eligible"]
+    D -->|No| F["Count eligible even if missing"]
+    C --> G["Reconcile totals and report"]
+    E --> G
+    F --> G

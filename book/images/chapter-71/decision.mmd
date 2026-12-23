@@ -1,0 +1,12 @@
+flowchart TD
+    sEMPTY["EMPTY"] -->|pass| sPERFECT["PERFECT"]
+    sEMPTY["EMPTY"] -->|fail| sNONE["NONE"]
+    sPERFECT["PERFECT"] -->|pass| sPERFECT["PERFECT"]
+    sNONE["NONE"] -->|fail| sNONE["NONE"]
+    sPERFECT["PERFECT"] -->|fail| sMIXED["MIXED"]
+    sNONE["NONE"] -->|pass| sMIXED["MIXED"]
+    sMIXED["MIXED"] -->|finish| sSOMETIMES["SOMETIMES"]
+    sPERFECT["PERFECT"] -->|finish| sALWAYS["ALWAYS"]
+    sNONE["NONE"] -->|finish| sNEVER["NEVER"]
+    sMIXED["MIXED"] -->|pass| sMIXED["MIXED"]
+    sMIXED["MIXED"] -->|fail| sMIXED["MIXED"]

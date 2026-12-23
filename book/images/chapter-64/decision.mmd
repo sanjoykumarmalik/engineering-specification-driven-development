@@ -1,0 +1,9 @@
+flowchart TD
+    sOPEN["OPEN"] -->|request| sLOGGED["LOGGED"]
+    sLOGGED["LOGGED"] -->|refuse| sDENIED["DENIED"]
+    sLOGGED["LOGGED"] -->|permit| sALLOWED["ALLOWED"]
+    sALLOWED["ALLOWED"] -->|dispatch| sSENT["SENT"]
+    sSENT["SENT"] -->|receipt| sAPPLIED["APPLIED"]
+    sSENT["SENT"] -->|timeout| sUNKNOWN["UNKNOWN"]
+    sUNKNOWN["UNKNOWN"] -->|lookup| sAPPLIED["APPLIED"]
+    sAPPLIED["APPLIED"] -->|close| sSETTLED["SETTLED"]

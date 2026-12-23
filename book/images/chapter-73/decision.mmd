@@ -1,0 +1,9 @@
+flowchart TD
+    sSTART["START"] -->|define| sPLANNED["PLANNED"]
+    sPLANNED["PLANNED"] -->|blind| sHOLD["HOLD"]
+    sPLANNED["PLANNED"] -->|sample| sMEASURED["MEASURED"]
+    sMEASURED["MEASURED"] -->|exhausted| sHOLD["HOLD"]
+    sMEASURED["MEASURED"] -->|within| sHEALTHY["HEALTHY"]
+    sHEALTHY["HEALTHY"] -->|breach| sSTOPPED["STOPPED"]
+    sMEASURED["MEASURED"] -->|breach| sSTOPPED["STOPPED"]
+    sHEALTHY["HEALTHY"] -->|clear| sPILOT["PILOT"]

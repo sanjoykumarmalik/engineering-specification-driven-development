@@ -1,0 +1,9 @@
+from	event	to
+EMPTY	base	BASED
+BASED	unknown	CONFLICT
+BASED	merge	COMPOSED
+COMPOSED	weaken	CONFLICT
+COMPOSED	strengthen	STRICT
+STRICT	freeze	FROZEN
+COMPOSED	freeze	FROZEN
+FROZEN	drift	STALE

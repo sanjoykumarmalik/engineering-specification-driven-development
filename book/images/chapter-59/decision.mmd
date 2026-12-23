@@ -1,0 +1,9 @@
+flowchart TD
+    A["Freeze the desk decision"] --> B["Review independent fixtures"]
+    B --> C["Map the first workflow"]
+    B --> D["Map the second workflow"]
+    C --> E["Replay identical observations"]
+    D --> E
+    E --> F{"Each agrees with the oracle?"}
+    F -->|No| G["Locate the lost decision"]
+    F -->|Yes| H["Compare effort and recovery"]

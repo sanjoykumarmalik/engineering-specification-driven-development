@@ -1,0 +1,9 @@
+flowchart TD
+    sEMPTY["EMPTY"] -->|base| sBASED["BASED"]
+    sBASED["BASED"] -->|unknown| sCONFLICT["CONFLICT"]
+    sBASED["BASED"] -->|merge| sCOMPOSED["COMPOSED"]
+    sCOMPOSED["COMPOSED"] -->|weaken| sCONFLICT["CONFLICT"]
+    sCOMPOSED["COMPOSED"] -->|strengthen| sSTRICT["STRICT"]
+    sSTRICT["STRICT"] -->|freeze| sFROZEN["FROZEN"]
+    sCOMPOSED["COMPOSED"] -->|freeze| sFROZEN["FROZEN"]
+    sFROZEN["FROZEN"] -->|drift| sSTALE["STALE"]

@@ -1,0 +1,9 @@
+flowchart TD
+    sNEW["NEW"] -->|submit| sREVIEW["REVIEW"]
+    sREVIEW["REVIEW"] -->|crossTenant| sREFUSED["REFUSED"]
+    sREVIEW["REVIEW"] -->|approve| sARMED["ARMED"]
+    sARMED["ARMED"] -->|begin| sACTIVE["ACTIVE"]
+    sACTIVE["ACTIVE"] -->|read| sACTIVE["ACTIVE"]
+    sACTIVE["ACTIVE"] -->|revoke| sSTOPPED["STOPPED"]
+    sACTIVE["ACTIVE"] -->|expiry| sSTOPPED["STOPPED"]
+    sSTOPPED["STOPPED"] -->|reconcile| sCLOSED["CLOSED"]

@@ -1,0 +1,14 @@
+GSD 1.24.0
+PASS 40/scripts/check-adapter
+PASS 41/scripts/profile
+PASS 42/scripts/review-test
+PASS disabling left prior content intact
+PASS original bytes and structure restored with separate review copy
+GSD 1.25.0
+PASS 40/scripts/check-adapter
+PASS 41/scripts/profile
+PASS 42/scripts/review-test
+PASS disabling left prior content intact
+PASS original bytes and structure restored with separate review copy
+PASS independent runner, distinct candidates, same policy, three current results
+PASS bounded comparison only

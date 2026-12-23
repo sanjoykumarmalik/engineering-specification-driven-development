@@ -1,0 +1,11 @@
+PASS C01
+PASS C02
+FAIL C03 expected OFFERED,DENIED owner=M pending=R v4, saw OFFERED,ACCEPTED owner=A pending=- v5
+PASS C04
+PASS C05
+PASS C06
+PASS C07
+FAIL C08 expected OFFERED,DENIED,ACCEPTED owner=R pending=- v5, saw OFFERED,ACCEPTED,STALE owner=A pending=- v5
+PASS C09
+PASS C10
+Cases = 10, failures = 2

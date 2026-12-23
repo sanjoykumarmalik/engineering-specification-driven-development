@@ -1,0 +1,10 @@
+claim,suite,method
+AC1,OrderFlowTest,ac1Reserves
+AC2,OrderFlowTest,ac2RollsBack
+AC3,OrderFlowTest,ac3LastUnit
+AC4,OrderFlowTest,ac4OutboxFailure
+OWNER,OrderFlowTest,ownership
+INPUT,OrderFlowTest,validation
+AUTH,OrderFlowTest,unauthenticated
+CATALOG,OrderFlowTest,unavailableCatalog
+LAYER,ArchitectureTest,noPersistenceFromApi

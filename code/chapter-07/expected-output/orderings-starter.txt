@@ -1,0 +1,4 @@
+FAIL poll=-5 send=0 start=0 expected View[open=true, requests=1, status=DELIVERED, arrivals=[Ravi]], saw View[open=true, requests=1, status=DELIVERED, arrivals=[Meera]]
+FAIL poll=-5 send=0 start=60 expected View[open=true, requests=1, status=REVIEW, arrivals=[]], saw View[open=true, requests=1, status=DELIVERED, arrivals=[Meera]]
+FAIL poll=-5 send=1 start=0 expected View[open=true, requests=1, status=DELIVERED, arrivals=[Ravi]], saw View[open=true, requests=1, status=DELIVERED, arrivals=[Meera]]
+Schedules = 2178, failures = 762

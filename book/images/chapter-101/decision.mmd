@@ -1,0 +1,10 @@
+flowchart TD
+    A{"Git root equals the project?"}
+    A -->|No| B["Open the isolated copy"]
+    A -->|Yes| C{"Five files match?"}
+    C -->|No| D["Inspect the baseline diff"]
+    C -->|Yes| E{"Skills and profile match?"}
+    E -->|No| F["Inspect the installed release"]
+    E -->|Yes| G{"Feature already present?"}
+    G -->|Yes| H["Preserve the work"]
+    G -->|No| I["Review the constitution template"]

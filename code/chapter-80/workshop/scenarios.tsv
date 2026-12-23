@@ -1,0 +1,4 @@
+specify extend verify stale	HOLD
+specify extend verify approve launch leak	STOPPED
+specify extend verify approve launch accept	ACCEPTED
+specify extend verify launch	INVALID

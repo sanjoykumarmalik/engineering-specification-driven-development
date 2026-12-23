@@ -1,0 +1,11 @@
+flowchart TD
+    A["Meera owns revision 3"] --> B{"Valid offer to Ravi?"}
+    B -->|No| A
+    B -->|Yes| C["Meera owns revision 4 with Ravi pending"]
+    C --> D{"Current revision?"}
+    D -->|No| E["Stale"]
+    E --> C
+    D -->|Yes| F{"Ravi accepts?"}
+    F -->|No| G["Deny without mutation"]
+    G --> C
+    F -->|Yes| H["Ravi owns revision 5"]

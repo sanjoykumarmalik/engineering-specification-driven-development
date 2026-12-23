@@ -1,0 +1,3 @@
+First discrepancy for T/N/supervisor/U/N/accepted/1/1
+Expected DENY, saw HIDDEN
+Checks = 100, failures = 75

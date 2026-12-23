@@ -1,0 +1,10 @@
+flowchart TD
+    A["Run exact query"] --> B{"Original test passes?"}
+    B -->|No| C["Inspect first failure"]
+    B -->|Yes| D["Use prefix query in copy"]
+    D --> E{"Second build outcome?"}
+    E -->|Pass| F["Inspect mutation and test"]
+    E -->|Error or skip| C
+    E -->|Assertion failure| G{"Two orders for C1?"}
+    G -->|No| C
+    G -->|Yes| H["Record detected leak"]

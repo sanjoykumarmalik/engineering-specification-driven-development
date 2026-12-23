@@ -1,0 +1,11 @@
+flowchart TD
+    A["Recurring review comment"] --> B{"True across all artifacts?"}
+    B -->|Yes| C["Keep in project context"]
+    B -->|No| D{"One writing task?"}
+    D -->|Yes| E["Rule for that artifact"]
+    D -->|No| F["Consider a workflow change"]
+    C --> G["Inspect resolved instructions"]
+    E --> G
+    G --> H{"Correct recipients only?"}
+    H -->|No| A
+    H -->|Yes| I["Review authored output"]

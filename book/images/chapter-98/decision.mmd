@@ -1,0 +1,11 @@
+flowchart TD
+    A["Proposed placement change"] --> B{"Strict validation passes?"}
+    B -->|No| C["Inspect the reported defect"]
+    B -->|Yes| D{"Required example present?"}
+    D -->|No| E["Reconcile missing case"]
+    D -->|Yes| F{"Expected answer preserved?"}
+    F -->|No| G["Resolve changed promise"]
+    F -->|Yes| H["Review implementation tasks"]
+    C --> I["Revise the proposal package"]
+    E --> I
+    G --> I

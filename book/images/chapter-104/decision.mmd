@@ -1,0 +1,10 @@
+flowchart TD
+    A["Validate cancellation"] -->|Invalid| B["400"]
+    A -->|Valid| C{"Order state"}
+    C -->|Absent| D["404"]
+    C -->|Shipped| E["409 and reread"]
+    C -->|Cancelled| F["200 original receipt"]
+    C -->|Placed| G{"Version still current?"}
+    G -->|No| E
+    G -->|Yes| H["Commit receipt"]
+    H --> I["200 new receipt"]

@@ -1,0 +1,9 @@
+flowchart TD
+    sEMPTY["EMPTY"] -->|seed| sCURRENT["CURRENT"]
+    sCURRENT["CURRENT"] -->|repeat| sCURRENT["CURRENT"]
+    sCURRENT["CURRENT"] -->|next| sCURRENT["CURRENT"]
+    sCURRENT["CURRENT"] -->|old| sCURRENT["CURRENT"]
+    sCURRENT["CURRENT"] -->|gap| sPAUSED["PAUSED"]
+    sPAUSED["PAUSED"] -->|stale| sPAUSED["PAUSED"]
+    sPAUSED["PAUSED"] -->|repaired| sCURRENT["CURRENT"]
+    sCURRENT["CURRENT"] -->|collision| sQUARANTINE["QUARANTINE"]

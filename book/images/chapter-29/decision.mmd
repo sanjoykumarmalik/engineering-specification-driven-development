@@ -1,0 +1,10 @@
+flowchart TD
+    A["Ownership decision"] --> B["Match installed skill names"]
+    B --> C{"Targeted by rule?"}
+    C -->|Yes| D["Check supported field and type"]
+    C -->|No| E["Resolve a control role"]
+    D --> F["Count exact facts"]
+    E --> F
+    F --> G{"One per target and zero elsewhere?"}
+    G -->|No| H["Inspect match and layers"]
+    G -->|Yes| I["Compare role decisions"]
